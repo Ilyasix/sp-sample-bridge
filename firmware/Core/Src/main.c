@@ -23,6 +23,7 @@
 /* USER CODE BEGIN Includes */
 
 #include <stdio.h>
+#include "inputs.h"
 
 /* USER CODE END Includes */
 
@@ -107,7 +108,14 @@ int main(void)
   MX_USART2_UART_Init();
   /* USER CODE BEGIN 2 */
 
-  printf("STM32C031C6 ready\r\n");
+  setvbuf(stdout, NULL, _IONBF, 0);
+  printf("SampleBridge SYS=%lu Hz USART2 115200 8N1 I2C1 init OK\r\n",
+         (unsigned long)HAL_RCC_GetSysClockFreq());
+  HAL_StatusTypeDef adc = inputs_init();
+  HAL_StatusTypeDef bus = HAL_I2C_IsDeviceReady(&hi2c1, 0x68U << 1, 2, 5);
+  printf("ADC1 init=%u I2C 68 ready=%u (0=OK)\r\n", adc, bus);
+  uint32_t start = HAL_GetTick();
+  unsigned tick = 0;
 
   /* USER CODE END 2 */
 
@@ -118,9 +126,12 @@ int main(void)
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
-    HAL_GPIO_TogglePin(Led_GPIO_Port, Led_Pin);
-    printf("tick %lu\r\n", (unsigned long)(HAL_GetTick() / 1000U));
-    HAL_Delay(1000);
+    if (HAL_GetTick() - start >= 1000U) {
+      start += 1000U;
+      HAL_GPIO_TogglePin(Led_GPIO_Port, Led_Pin);
+      printf("tick %u ms=%lu PA5=%u\r\n", ++tick, (unsigned long)HAL_GetTick(),
+             HAL_GPIO_ReadPin(Led_GPIO_Port, Led_Pin));
+    }
   }
   /* USER CODE END 3 */
 }

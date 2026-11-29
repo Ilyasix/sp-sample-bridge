@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "author": "template",
+  "author": "Ільяс Ісмаілов",
   "editor": "wokwi",
   "parts": [
     {
@@ -9,11 +9,146 @@
       "top": 0,
       "left": 0,
       "attrs": {}
+    },
+    {
+      "type": "wokwi-mpu6050",
+      "id": "imu",
+      "left": -213,
+      "top": 10,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "rate",
+      "left": -198,
+      "top": 155,
+      "attrs": {
+        "value": "512"
+      }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "mark",
+      "left": -201,
+      "top": 281,
+      "attrs": {
+        "color": "blue",
+        "key": "m"
+      }
+    },
+    {
+      "type": "wokwi-logic-analyzer",
+      "id": "la",
+      "left": 350,
+      "top": 99,
+      "attrs": {
+        "channelNames": "LED,SCL,SDA,TX,RX,MARK,DUE,WORK"
+      }
     }
   ],
   "connections": [
-    ["$serialMonitor:TX", "nucleo:PA3", "", []],
-    ["$serialMonitor:RX", "nucleo:PA2", "", []]
+    [
+      "$serialMonitor:TX",
+      "nucleo:PA3",
+      "",
+      []
+    ],
+    [
+      "$serialMonitor:RX",
+      "nucleo:PA2",
+      "",
+      []
+    ],
+    [
+      "nucleo:PB8",
+      "imu:SCL",
+      "orange",
+      []
+    ],
+    [
+      "nucleo:PB9",
+      "imu:SDA",
+      "green",
+      []
+    ],
+    [
+      "nucleo:PA0",
+      "rate:SIG",
+      "purple",
+      []
+    ],
+    [
+      "nucleo:PA1",
+      "mark:1.l",
+      "blue",
+      []
+    ],
+    [
+      "nucleo:3V3",
+      "imu:VCC",
+      "red",
+      []
+    ],
+    [
+      "nucleo:GND.1",
+      "imu:GND",
+      "black",
+      []
+    ],
+    [
+      "nucleo:3V3",
+      "rate:VCC",
+      "red",
+      []
+    ],
+    [
+      "nucleo:GND.1",
+      "rate:GND",
+      "black",
+      []
+    ],
+    [
+      "nucleo:GND.1",
+      "mark:2.l",
+      "black",
+      []
+    ],
+    [
+      "nucleo:PA5",
+      "la:D0",
+      "gray",
+      []
+    ],
+    [
+      "nucleo:PB8",
+      "la:D1",
+      "gray",
+      []
+    ],
+    [
+      "nucleo:PB9",
+      "la:D2",
+      "gray",
+      []
+    ],
+    [
+      "nucleo:PA2",
+      "la:D3",
+      "gray",
+      []
+    ],
+    [
+      "nucleo:PA3",
+      "la:D4",
+      "gray",
+      []
+    ],
+    [
+      "nucleo:PA1",
+      "la:D5",
+      "gray",
+      []
+    ]
   ],
   "dependencies": {}
 }
