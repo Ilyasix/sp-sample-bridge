@@ -1,0 +1,12 @@
+# SampleBridge
+
+Ісмаілов Ільяс Донмазович, ІО-31. Потік вимірів прискорення з контрольними мітками й вибірковими підтвердженнями.
+
+- [Вимоги і тести](docs/PRD.md)
+- [Піни й електричні межі](docs/hardware-components.md)
+
+У корені виконайте `make clean && make build` з Docker. У VS Code відкрийте корінь і виконайте **Wokwi: Start Simulator**. Для повторного завантаження зупиніть симуляцію і запустіть її знову. Вивід видно у Wokwi Terminal, RFC2217 доступний на localhost:47731. Після Stop аналізатор записує wokwi.vcd. Еталонні записи відокремлені в docs/captures.
+
+ЛР1 виводить частоту SYSCLK, результат ініціалізації ADC та звернення до 0x68. Кожну секунду змінюється PA5. Порівняйте з [першим запуском стенда](docs/captures/lab1/uart.raw).
+
+Основа — [STM32 Hello Wokwi](https://github.com/wokwi/stm32-hello-wokwi) з навчальної заготовки SP-Boilerplate. Ліцензії у LICENSE та firmware/Drivers. Файли ADC взято з [STM32C0 HAL v1.0.1](https://github.com/STMicroelectronics/stm32c0xx-hal-driver/tree/v1.0.1).

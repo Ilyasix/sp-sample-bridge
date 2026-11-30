@@ -84,7 +84,7 @@
       []
     ],
     [
-      "nucleo:3V3",
+      "nucleo:3V3.1",
       "imu:VCC",
       "red",
       []
@@ -96,7 +96,7 @@
       []
     ],
     [
-      "nucleo:3V3",
+      "nucleo:3V3.1",
       "rate:VCC",
       "red",
       []
