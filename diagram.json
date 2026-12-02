@@ -42,7 +42,25 @@
       "left": 350,
       "top": 99,
       "attrs": {
-        "channelNames": "LED,SCL,SDA,TX,RX,MARK,DUE,WORK"
+        "channelNames": "LED,SCL,SDA,TX,RX,MARK,ADC,IMU"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "pull0",
+      "top": -65,
+      "left": 12,
+      "attrs": {
+        "value": "4700"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "pull1",
+      "top": -42,
+      "left": 12,
+      "attrs": {
+        "value": "4700"
       }
     }
   ],
@@ -147,6 +165,42 @@
       "nucleo:PA1",
       "la:D5",
       "gray",
+      []
+    ],
+    [
+      "nucleo:PA8",
+      "la:D6",
+      "violet",
+      []
+    ],
+    [
+      "nucleo:PA9",
+      "la:D7",
+      "cyan",
+      []
+    ],
+    [
+      "nucleo:3V3.1",
+      "pull0:1",
+      "red",
+      []
+    ],
+    [
+      "nucleo:PB8",
+      "pull0:2",
+      "green",
+      []
+    ],
+    [
+      "nucleo:3V3.1",
+      "pull1:1",
+      "red",
+      []
+    ],
+    [
+      "nucleo:PB9",
+      "pull1:2",
+      "green",
       []
     ]
   ],

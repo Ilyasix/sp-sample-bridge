@@ -24,6 +24,7 @@
 
 #include <stdio.h>
 #include "inputs.h"
+#include "controls.h"
 
 /* USER CODE END Includes */
 
@@ -109,28 +110,45 @@ int main(void)
   /* USER CODE BEGIN 2 */
 
   setvbuf(stdout, NULL, _IONBF, 0);
-  printf("SampleBridge SYS=%lu Hz USART2 115200 8N1 I2C1 init OK\r\n",
-         (unsigned long)HAL_RCC_GetSysClockFreq());
   HAL_StatusTypeDef adc = inputs_init();
-  HAL_StatusTypeDef bus = HAL_I2C_IsDeviceReady(&hi2c1, 0x68U << 1, 2, 5);
-  printf("ADC1 init=%u I2C 68 ready=%u (0=OK)\r\n", adc, bus);
-  uint32_t start = HAL_GetTick();
-  unsigned tick = 0;
-
+  uint8_t id=0;
+  Controls ctl={0};
+  Result r=motion_init(board_i2c,&id);
+  uint8_t tmp=0;
+  Result miss=board_i2c(0x69,0x75,&tmp,1,0);
+  HAL_Delay(50);
+  unsigned raw=knob();
+  printf("SELF imu=%u id=%02X adc=%u raw=%u key=%d nack69=%u\r\n",
+         r,id,adc,raw,button(),miss);
+  uint32_t poll=HAL_GetTick(), sample=poll, key=poll;
+  unsigned marks=0;
   /* USER CODE END 2 */
-
-  /* Infinite loop */
   /* USER CODE BEGIN WHILE */
   while (1)
   {
     /* USER CODE END WHILE */
-
     /* USER CODE BEGIN 3 */
-    if (HAL_GetTick() - start >= 1000U) {
-      start += 1000U;
-      HAL_GPIO_TogglePin(Led_GPIO_Port, Led_Pin);
-      printf("tick %u ms=%lu PA5=%u\r\n", ++tick, (unsigned long)HAL_GetTick(),
-             HAL_GPIO_ReadPin(Led_GPIO_Port, Led_Pin));
+    uint32_t now=HAL_GetTick();
+    if ((int32_t)(now-key)>=0) {
+      key=now+2;
+      if (mark_edge(&ctl,button(),now)) {
+        marks++;
+        HAL_GPIO_TogglePin(Led_GPIO_Port,Led_Pin);
+        printf("MARK t=%lu n=%u\r\n",(unsigned long)now,marks);
+      }
+    }
+    if ((int32_t)(now-poll)>=0) {
+      poll+=20;
+      raw=knob();
+      select_rate(&ctl,raw);
+    }
+    if ((int32_t)(now-sample)>=0) {
+      int16_t z=0;
+      if (r!=BUS_OK) r=motion_init(board_i2c,&id);
+      if (r==BUS_OK) r=motion_z(board_i2c,&z);
+      sample+=ctl.hz ? 1000/ctl.hz : 100;
+      printf("READ t=%lu imu=%u z_mg=%d raw=%u hz=%u down=%u n=%u\r\n",
+             (unsigned long)now,r,z,raw,ctl.hz,ctl.down,marks);
     }
   }
   /* USER CODE END 3 */
