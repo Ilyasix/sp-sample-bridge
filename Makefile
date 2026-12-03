@@ -12,3 +12,15 @@ build: image
 
 clean:
 	$(MAKE) -C firmware clean
+
+.PHONY: test flash monitor
+test:
+	python3 tests/check.py
+	@set -eu; tmp=$$(mktemp -d); trap 'rm -rf "$$tmp"' EXIT; \
+	$(CC) -std=c11 -Wall -Wextra -Werror -Ifirmware/Devices -Ifirmware/App tests/inputs.c firmware/Devices/motion.c firmware/App/controls.c -o "$$tmp/inputs"; "$$tmp/inputs"
+
+flash: build
+	@echo "Wokwi: Start Simulator — wokwi.toml, firmware/build/firmware.hex"
+
+monitor:
+	@python3 -c 'import socket,sys; s=socket.create_connection(("127.0.0.1",47731)); [print(line.decode(errors="replace"),end="",flush=True) for line in s.makefile("rb")]'

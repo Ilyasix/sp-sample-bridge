@@ -10,3 +10,7 @@
 ЛР1 виводить частоту SYSCLK, результат ініціалізації ADC та звернення до 0x68. Кожну секунду змінюється PA5. Порівняйте з [першим запуском стенда](docs/captures/lab1/uart.raw).
 
 Основа — [STM32 Hello Wokwi](https://github.com/wokwi/stm32-hello-wokwi) з навчальної заготовки SP-Boilerplate. Ліцензії у LICENSE та firmware/Drivers. Файли ADC взято з [STM32C0 HAL v1.0.1](https://github.com/STMicroelectronics/stm32c0xx-hal-driver/tree/v1.0.1).
+
+## Сенсорний стенд ЛР2
+
+Після запуску перевірте SELF та READ. Натисніть синю кнопку, утримуйте понад 20 мс і змініть положення ручки. Виходи — MARK, частота hz та прискорення z_mg. Значення z_mg дійсне лише з imu=0. Команда `make test` запускає автономні тести. [Результати та осцилограми](docs/lab2-report.md).

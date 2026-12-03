@@ -1,0 +1,35 @@
+SELF imu=0 id=68 adc=0 raw=0 key=0 nack69=1
+READ t=63 imu=0 z_mg=1000 raw=0 hz=5 down=0 n=0
+READ t=263 imu=0 z_mg=1000 raw=0 hz=5 down=0 n=0
+READ t=463 imu=0 z_mg=1000 raw=0 hz=5 down=0 n=0
+READ t=663 imu=0 z_mg=1000 raw=0 hz=5 down=0 n=0
+READ t=863 imu=0 z_mg=1000 raw=0 hz=5 down=0 n=0
+READ t=1063 imu=0 z_mg=1000 raw=0 hz=5 down=0 n=0
+READ t=1263 imu=0 z_mg=1000 raw=0 hz=5 down=0 n=0
+MARK t=1313 n=1
+READ t=1463 imu=0 z_mg=1000 raw=0 hz=5 down=1 n=1
+READ t=1663 imu=0 z_mg=1000 raw=0 hz=5 down=0 n=1
+READ t=1863 imu=0 z_mg=1000 raw=0 hz=5 down=0 n=1
+READ t=2063 imu=0 z_mg=1000 raw=0 hz=5 down=0 n=1
+READ t=2263 imu=0 z_mg=1000 raw=0 hz=5 down=0 n=1
+READ t=2463 imu=0 z_mg=1000 raw=0 hz=5 down=0 n=1
+READ t=2663 imu=0 z_mg=1000 raw=0 hz=5 down=0 n=1
+READ t=2863 imu=0 z_mg=1000 raw=0 hz=5 down=0 n=1
+READ t=3063 imu=0 z_mg=1000 raw=0 hz=5 down=0 n=1
+READ t=3263 imu=0 z_mg=1000 raw=0 hz=5 down=0 n=1
+READ t=3463 imu=0 z_mg=1000 raw=0 hz=5 down=0 n=1
+READ t=3663 imu=0 z_mg=1000 raw=0 hz=5 down=0 n=1
+READ t=3863 imu=0 z_mg=1000 raw=0 hz=5 down=0 n=1
+READ t=4063 imu=0 z_mg=1000 raw=0 hz=5 down=0 n=1
+READ t=4263 imu=0 z_mg=1000 raw=0 hz=5 down=0 n=1
+READ t=4463 imu=0 z_mg=1000 raw=0 hz=5 down=0 n=1
+READ t=4663 imu=0 z_mg=1000 raw=0 hz=5 down=0 n=1
+READ t=4863 imu=0 z_mg=1000 raw=0 hz=5 down=0 n=1
+READ t=5063 imu=0 z_mg=1000 raw=0 hz=5 down=0 n=1
+READ t=5263 imu=0 z_mg=1000 raw=0 hz=5 down=0 n=1
+READ t=5463 imu=0 z_mg=1000 raw=0 hz=5 down=0 n=1
+READ t=5663 imu=0 z_mg=1000 raw=0 hz=5 down=0 n=1
+READ t=5863 imu=0 z_mg=1000 raw=0 hz=5 down=0 n=1
+READ t=6063 imu=0 z_mg=1000 raw=0 hz=5 down=0 n=1
+READ t=6263 imu=0 z_mg=1000 raw=0 hz=5 down=0 n=1
+READ t=6463 imu=0 z_mg=1000 raw=0 hz=5 down=0 n=1
