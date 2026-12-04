@@ -42,7 +42,7 @@
       "left": 350,
       "top": 99,
       "attrs": {
-        "channelNames": "LED,SCL,SDA,TX,RX,MARK,ADC,IMU"
+        "channelNames": "LED,MARK,SAMPLE,STORE,DUMP,CMD,ADC,IMU"
       }
     },
     {
@@ -138,31 +138,31 @@
       []
     ],
     [
-      "nucleo:PB8",
+      "nucleo:PA1",
       "la:D1",
       "gray",
       []
     ],
     [
-      "nucleo:PB9",
+      "nucleo:PB0",
       "la:D2",
       "gray",
       []
     ],
     [
-      "nucleo:PA2",
+      "nucleo:PB1",
       "la:D3",
       "gray",
       []
     ],
     [
-      "nucleo:PA3",
+      "nucleo:PB2",
       "la:D4",
       "gray",
       []
     ],
     [
-      "nucleo:PA1",
+      "nucleo:PB10",
       "la:D5",
       "gray",
       []

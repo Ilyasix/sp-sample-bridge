@@ -2,7 +2,7 @@
 #include <stdint.h>
 #include <stddef.h>
 typedef struct {
-    uint32_t seq, stamp, sent;
+    uint32_t seq, stamp, sent, first;
     int16_t mg;
     uint16_t crc;
     uint8_t attempt, flag;

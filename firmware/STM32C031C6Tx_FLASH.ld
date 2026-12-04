@@ -55,14 +55,15 @@ ENTRY(Reset_Handler)
 /* Highest address of the user mode stack */
 _estack = ORIGIN(RAM) + LENGTH(RAM);    /* end of RAM */
 /* Generate a link error if heap and stack don't fit into RAM */
-_Min_Heap_Size = 0x200;      /* required amount of heap  */
-_Min_Stack_Size = 0x400; /* required amount of stack */
+_Min_Heap_Size = 0x0;      /* required amount of heap  */
+_Min_Stack_Size = 0x600; /* required amount of stack */
 
 /* Specify the memory areas */
 MEMORY
 {
 RAM (xrw)      : ORIGIN = 0x20000000, LENGTH = 12K
-FLASH (rx)      : ORIGIN = 0x8000000, LENGTH = 32K
+FLASH (rx)      : ORIGIN = 0x8000000, LENGTH = 30K
+JOURNAL (r) : ORIGIN = 0x08007800, LENGTH = 2K
 }
 
 /* Define output sections */
@@ -183,6 +184,7 @@ SECTIONS
     libgcc.a ( * )
   }
 
+  .journal : { FILL(0xffffffff) BYTE(0xff) . = ORIGIN(JOURNAL)+LENGTH(JOURNAL); } > JOURNAL
   .ARM.attributes 0 : { *(.ARM.attributes) }
 }
 

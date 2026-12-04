@@ -22,7 +22,8 @@
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
 
-#include <stdio.h>
+#include "bench.h"
+void product(void);
 #include "inputs.h"
 #include "controls.h"
 
@@ -65,16 +66,6 @@ static void MX_USART2_UART_Init(void);
 /* Private user code ---------------------------------------------------------*/
 /* USER CODE BEGIN 0 */
 
-int __io_putchar(int ch)
-{
-  uint8_t byte = (uint8_t)ch;
-  if (HAL_UART_Transmit(&huart2, &byte, 1, HAL_MAX_DELAY) != HAL_OK)
-  {
-    return EOF;
-  }
-  return ch;
-}
-
 /* USER CODE END 0 */
 
 /**
@@ -84,6 +75,7 @@ int __io_putchar(int ch)
 int main(void)
 {
   /* USER CODE BEGIN 1 */
+  paint();
 
   /* USER CODE END 1 */
 
@@ -109,47 +101,12 @@ int main(void)
   MX_USART2_UART_Init();
   /* USER CODE BEGIN 2 */
 
-  setvbuf(stdout, NULL, _IONBF, 0);
-  HAL_StatusTypeDef adc = inputs_init();
-  uint8_t id=0;
-  Controls ctl={0};
-  Result r=motion_init(board_i2c,&id);
-  uint8_t tmp=0;
-  Result miss=board_i2c(0x69,0x75,&tmp,1,0);
-  HAL_Delay(50);
-  unsigned raw=knob();
-  printf("SELF imu=%u id=%02X adc=%u raw=%u key=%d nack69=%u\r\n",
-         r,id,adc,raw,button(),miss);
-  uint32_t poll=HAL_GetTick(), sample=poll, key=poll;
-  unsigned marks=0;
+  product();
   /* USER CODE END 2 */
   /* USER CODE BEGIN WHILE */
-  while (1)
-  {
+  while (1) {
     /* USER CODE END WHILE */
     /* USER CODE BEGIN 3 */
-    uint32_t now=HAL_GetTick();
-    if ((int32_t)(now-key)>=0) {
-      key=now+2;
-      if (mark_edge(&ctl,button(),now)) {
-        marks++;
-        HAL_GPIO_TogglePin(Led_GPIO_Port,Led_Pin);
-        printf("MARK t=%lu n=%u\r\n",(unsigned long)now,marks);
-      }
-    }
-    if ((int32_t)(now-poll)>=0) {
-      poll+=20;
-      raw=knob();
-      select_rate(&ctl,raw);
-    }
-    if ((int32_t)(now-sample)>=0) {
-      int16_t z=0;
-      if (r!=BUS_OK) r=motion_init(board_i2c,&id);
-      if (r==BUS_OK) r=motion_z(board_i2c,&z);
-      sample+=ctl.hz ? 1000/ctl.hz : 100;
-      printf("READ t=%lu imu=%u z_mg=%d raw=%u hz=%u down=%u n=%u\r\n",
-             (unsigned long)now,r,z,raw,ctl.hz,ctl.down,marks);
-    }
   }
   /* USER CODE END 3 */
 }

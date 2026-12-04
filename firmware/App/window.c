@@ -41,7 +41,7 @@ void mark(Window *w)
 
 void offer(Window *w,uint32_t sample,uint32_t now,int16_t mg,Notify notify)
 {
-    Packet p={.seq=++w->total.seq,.stamp=sample,.sent=now,.mg=mg,.attempt=1,.flag=w->pending};
+    Packet p={.seq=++w->total.seq,.stamp=sample,.sent=now,.first=now,.mg=mg,.attempt=1,.flag=w->pending};
     for (unsigned i=0;i<3;i++) {
         if (w->slot[i].attempt) continue;
         w->pending=0;
