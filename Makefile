@@ -24,3 +24,9 @@ flash: build
 
 monitor:
 	@python3 -c 'import socket,sys; s=socket.create_connection(("127.0.0.1",47731)); [print(line.decode(errors="replace"),end="",flush=True) for line in s.makefile("rb")]'
+
+.PHONY: protocol
+test: protocol
+protocol:
+	@set -eu; tmp=$$(mktemp -d); trap 'rm -rf "$$tmp"' EXIT; \
+	$(CC) -std=c11 -Wall -Wextra -Werror -Ifirmware/App tests/window.c firmware/App/window.c firmware/App/journal.c -o "$$tmp/window"; "$$tmp/window"
