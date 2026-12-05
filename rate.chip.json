@@ -1,0 +1,1 @@
+{"name":"SampleBridge ADC code steps","author":"Ільяс Ісмаілов","pins":["KEY","BUSY","FAULT","RATE"],"controls":[{"id":"mode","label":"mode","type":"range","min":1,"max":4,"step":1}]}
