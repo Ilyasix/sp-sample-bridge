@@ -13,3 +13,5 @@
 | FR-07 | [fault](captures/lab3/fault.vcd) | 32 відновлення до 117,036 мс після звільнення SDA |
 | FR-08 | [sweep](metrics/lab3/sweep/sweep.result.json), [flood](metrics/lab3/flood/flood.result.json) | Без DUMP перше перевищення 100 мс на 16 STATUS, із DUMP вже на одному |
 | FR-09 | [reset](metrics/lab3/reset/uart.raw) | Після часткового запису №3 знайдено другий знімок. Завантаження 4,656 мс |
+
+[Годинний потік S2](metrics/lab3/S2/S2.result.json) містить 36021 підтвердження без завершень за таймаутом та FULL. Приймач незалежно перевірив CRC 12 знімків і 36024 передач, з них три повторні.
