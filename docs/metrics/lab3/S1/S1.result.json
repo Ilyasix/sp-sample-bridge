@@ -1,0 +1,237 @@
+{
+  "scenario": "S1",
+  "boot": [
+    "d329c1588abd",
+    "1993",
+    "0",
+    "0",
+    "0",
+    "0"
+  ],
+  "first_z": [
+    15490,
+    104,
+    1000
+  ],
+  "events": {
+    "BOOT": 1,
+    "FIRST": 1,
+    "D": 2013,
+    "H": 403,
+    "OK": 2011,
+    "DUP": 2,
+    "STAT": 8,
+    "LOAD": 1
+  },
+  "elapsed_ms": 402000,
+  "heartbeat_ms": {
+    "n": 402,
+    "min": 1000,
+    "mean": 1000.0,
+    "max": 1000,
+    "p99": 1000
+  },
+  "fw": "4917b2e1680b4ad8e51665c0be68b08617fe6d3e31b5176ffc697487e2eaa268",
+  "sample_spacing_ms": {
+    "n": 2010,
+    "min": 200,
+    "mean": 200.0,
+    "max": 200,
+    "p99": 200
+  },
+  "confirmed_ms": {
+    "n": 2011,
+    "min": 5,
+    "mean": 10.994,
+    "max": 218,
+    "p99": 59
+  },
+  "retry_ms": {
+    "n": 2,
+    "min": 181,
+    "mean": 181.0,
+    "max": 181,
+    "p99": 181
+  },
+  "timeout_ms": null,
+  "stats": {
+    "key": {
+      "n": 193749,
+      "min_us": 23,
+      "avg_us": 30,
+      "max_us": 70,
+      "jmin_us": -1734,
+      "jmax_us": 12513,
+      "miss": 7261,
+      "gaps": 193748
+    },
+    "rate": {
+      "n": 20101,
+      "min_us": 97,
+      "avg_us": 103,
+      "max_us": 127,
+      "jmin_us": -2502,
+      "jmax_us": 2350,
+      "miss": 0,
+      "gaps": 20100
+    },
+    "sample": {
+      "n": 2011,
+      "min_us": 5987,
+      "avg_us": 6988,
+      "max_us": 7643,
+      "jmin_us": -133,
+      "jmax_us": 96,
+      "miss": 0,
+      "gaps": 2010
+    },
+    "retry": {
+      "n": 79789,
+      "min_us": 23,
+      "avg_us": 30,
+      "max_us": 3556,
+      "jmin_us": -4669,
+      "jmax_us": 11694,
+      "miss": 615,
+      "gaps": 79788
+    },
+    "command": {
+      "n": 2013,
+      "min_us": 1138,
+      "avg_us": 1891,
+      "max_us": 2172,
+      "jmin_us": 0,
+      "jmax_us": 0,
+      "miss": 0,
+      "gaps": 0
+    },
+    "store": {
+      "n": 0,
+      "min_us": 0,
+      "avg_us": 0,
+      "max_us": 0,
+      "jmin_us": 0,
+      "jmax_us": 0,
+      "miss": 0,
+      "gaps": 0
+    },
+    "heart": {
+      "n": 403,
+      "min_us": 4717,
+      "avg_us": 5833,
+      "max_us": 6043,
+      "jmin_us": -586,
+      "jmax_us": 372,
+      "miss": 0,
+      "gaps": 402
+    },
+    "loop": {
+      "n": 1540687,
+      "min_us": 167,
+      "avg_us": 230,
+      "max_us": 13479,
+      "jmin_us": 0,
+      "jmax_us": 0,
+      "miss": 0,
+      "gaps": 0
+    }
+  },
+  "fails": {
+    "retry": 0,
+    "reaction": 0
+  },
+  "max_ack_us": 5895,
+  "max_cmd_us": 0,
+  "duration_us": 402029807,
+  "work_us": 30757542,
+  "load_pct": 7.6506,
+  "msp_B": 552,
+  "ore": 0,
+  "overflow": 0,
+  "rxpeak": 18,
+  "txerr": 0,
+  "crc_verified": 2013,
+  "last": [
+    402019,
+    2011,
+    2010,
+    0,
+    0,
+    1,
+    2,
+    0,
+    2,
+    0,
+    0,
+    0,
+    0,
+    0,
+    552,
+    0,
+    5,
+    0,
+    5895,
+    0,
+    0
+  ],
+  "balance": [
+    2011,
+    2011,
+    0,
+    0,
+    0
+  ],
+  "faults": [],
+  "journal": [],
+  "verified_records": 0,
+  "save_us": null,
+  "return_codes": [],
+  "width_us": {
+    "LED": null,
+    "MARK": null,
+    "SAMPLE": {
+      "n": 2011,
+      "min": 5966.175,
+      "mean": 6967.325,
+      "max": 7624.05,
+      "p99": 7152.425
+    },
+    "STORE": null,
+    "DUMP": null,
+    "CMD": {
+      "n": 2014,
+      "min": 1117.25,
+      "mean": 1883.556,
+      "max": 36975.725,
+      "p99": 2036.075
+    },
+    "ADC": {
+      "n": 20108,
+      "min": 62.075,
+      "mean": 64.176,
+      "max": 89.375,
+      "p99": 64.175
+    },
+    "IMU": {
+      "n": 2014,
+      "min": 2018.2,
+      "mean": 3308.106,
+      "max": 3309.7,
+      "p99": 3309.7
+    }
+  },
+  "reaction_us": null,
+  "stimuli": 0,
+  "led_edges": 0,
+  "within_dump": 0,
+  "vcd_minus_log_us": null,
+  "sha256": {
+    "diagram.json": "d848fb30139613f9ba3c8497a2a397ab7a17aa9cd8ed8cf4439ae2a08d5e8275",
+    "firmware.sha256": "039bbacaf7f446224afc2a6c07290e82f466c2b7aab53a2fc70df271ceee5819",
+    "commands.jsonl": "a8dce85045e586131c9f33f721f80b8b11be88fd712ebfc844699fe9cec74be0",
+    "uart.raw": "0b98190222a96bc650b837eb54a9a47bf052acc1bdd2de96b72c9e4dbbbb95cc",
+    "trace.vcd": "ee10c7e90fafa5a253df444064a8efed2a3ba0da8a56e8e3a9e7791e0862dfbf",
+    "wokwi.toml": "c743559f5764c312076c02c345bdbbc02f1097372f10ef7c1dd87c5f28e9f5a9"
+  },
+  "validated": true
+}
