@@ -13,3 +13,4 @@ extern volatile unsigned ore,overflow,rxpeak,txerr;
 extern const Snapshot *const storage;
 int save_snapshot(const Snapshot *s);
 #define PROBE(pin,on) (GPIOB->BSRR=(1u<<((pin)+((on)?0:16))))
+int serial_pending(void);

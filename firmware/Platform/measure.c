@@ -1,4 +1,5 @@
 #include "measure.h"
+#include "os.h"
 Metric stats[JOB_COUNT];
 void elapsed(enum Job j,unsigned start)
 {
@@ -37,5 +38,6 @@ void metrics(void)
         send_line("STAT %s %u %u %u %u %d %d %u %u",names[i],m.n,m.lo,
             m.n?(unsigned)(m.sum/m.n):0,m.hi,m.jmin,m.jmax,m.miss,m.gap);
     }
+    os_report();
     send_line("LOAD %u %u %u %u %u %u %u",duration,(unsigned)work,depth(),ore,overflow,rxpeak,txerr);
 }

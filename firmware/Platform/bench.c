@@ -1,4 +1,4 @@
-#include "bench.h"
+#include "os.h"
 #include <stdarg.h>
 #include <string.h>
 
@@ -51,6 +51,7 @@ void USART2_IRQHandler(void)
         rx[h]=b;
         if(b=='\n') ends[h]=micros();
         head=h+1;
+        if(b=='\n' && DIAG)wake_receiver();
         unsigned used=(uint8_t)(head-tail);
         if(used>rxpeak)rxpeak=used;
     }
@@ -82,12 +83,13 @@ static void putc_uart(char c)
 {
     uint32_t start=HAL_GetTick();
     while(!(USART2->ISR&USART_ISR_TXE_TXFNF)){
-        if(HAL_GetTick()-start>3){txerr++;return;}
+        if(HAL_GetTick()-start>3 && !(USART2->ISR&USART_ISR_TXE_TXFNF)){txerr++;return;}
     }
     USART2->TDR=(uint8_t)c;
 }
 void send_line(const char *format,...)
 {
+    lock_tx();
     va_list ap;
     va_start(ap,format);
     for(;*format;format++){
@@ -109,7 +111,7 @@ void send_line(const char *format,...)
             while(i)putc_uart(digits[--i]);
         }
     }
-    va_end(ap);putc_uart('\r');putc_uart('\n');
+    va_end(ap);putc_uart('\r');putc_uart('\n');unlock_tx();
 }
 
 const Snapshot *const storage=(const Snapshot *)0x08007800u;
@@ -130,3 +132,4 @@ int save_snapshot(const Snapshot *s)
     HAL_FLASH_Lock();
     return ok && valid(storage+index) && !memcmp(storage+index,s,sizeof *s)?index:-3;
 }
+int serial_pending(void){return tail!=head;}

@@ -1,6 +1,8 @@
 #include "measure.h"
+#include "os.h"
 #include <string.h>
 
+#if !DIAG
 static Window window;
 static Controls control;
 static unsigned paused,raw,generation,seq_boot,imu_ok;
@@ -65,14 +67,12 @@ static void command(char *line,unsigned stamp)
     else if(!strcmp(line,"RESUME")){paused=0;send_line("RESUMED %u",HAL_GetTick());}
     else if(!strcmp(line,"SAVE"))save();
     else if(!strcmp(line,"STATS")){metrics();return;}
+    else if(!strcmp(line,"TASKS")||!strcmp(line,"STACK")){os_report();return;}
     else if(!strcmp(line,"IMAGE")){image();return;}
     else if(!strcmp(line,"DUMP")){
-        PROBE(2,1);
-        for(unsigned i=0;i<32;i++){
-            const Snapshot *s=storage+i;
-            send_line("ROW %u %u %u %u %u",i,(unsigned)valid(s),s->generation,s->counts.seq,s->check);
-        }
-        PROBE(2,0);return;
+        uint8_t token=1;
+        if(!xQueueSend(requests,&token,0))send_line("ERR");
+        return;
     }
     else send_line("ERR");
     latency=micros()-stamp;
@@ -99,8 +99,42 @@ static void read_sample(void)
     if(!first){first=micros();send_line("FIRST %u %u %d",first,(unsigned)id,z);}
     offer(&window,start,HAL_GetTick(),z,notify);
 }
-void product(void)
+static volatile unsigned edges;
+static void keys(void *arg)
 {
+    (void)arg;
+    TickType_t next=xTaskGetTickCount();
+    for(;;){
+        if(due(KEY,2)){
+            unsigned start=micros();
+            if(mark_edge(&control,button(),HAL_GetTick())){
+                HAL_GPIO_TogglePin(Led_GPIO_Port,Led_Pin);
+                edges++;
+                xTaskNotifyGive(receiver);
+            }
+            elapsed(KEY,start);
+        }
+        xTaskDelayUntil(&next,pdMS_TO_TICKS(2));
+    }
+}
+static void archive(void *arg)
+{
+    (void)arg;
+    for(;;){
+        uint8_t token;
+        xQueueReceive(requests,&token,portMAX_DELAY);
+        PROBE(2,1);
+        for(unsigned i=0;i<32;i++){
+            const Snapshot *s=storage+i;
+            send_line("ROW %u %u %u %u %u",i,(unsigned)valid(s),s->generation,s->counts.seq,s->check);
+            vTaskDelay(1);
+        }
+        PROBE(2,0);
+    }
+}
+static void service(void *arg)
+{
+    (void)arg;
     unsigned adc=inputs_init();
     serial_init();
     int last=latest(storage);
@@ -110,20 +144,15 @@ void product(void)
     for(;;){
         unsigned loop=micros(),begin; uint32_t stamp;
         char line[34];
-        if(due(KEY,2)){
-            begin=micros();
-            if(mark_edge(&control,button(),HAL_GetTick())){
-                HAL_GPIO_TogglePin(Led_GPIO_Port,Led_Pin);
-                mark(&window);
-                send_line("MARK %u %u %u",micros(),window.total.marks,window.total.merged);
-            }
-            elapsed(KEY,begin);
+        if(edges!=window.total.marks){
+            mark(&window);
+            send_line("MARK %u %u %u",micros(),window.total.marks,window.total.merged);
         }
         if(due(RATE,20)){
             begin=micros();raw=knob();select_rate(&control,raw);elapsed(RATE,begin);
         }
         if(serial_line(line,&stamp)){
-            begin=micros();PROBE(10,1);
+            begin=micros();account(&irq_wake,begin-stamp);PROBE(10,1);
             command(line,stamp);
             PROBE(10,0);elapsed(COMMAND,begin);
         }
@@ -139,5 +168,15 @@ void product(void)
             begin=micros();status();elapsed(HEART,begin);
         }
         elapsed(LOOP,loop);
+        if(!serial_pending())ulTaskNotifyTake(pdTRUE,1);
     }
+}
+#endif
+void product(void)
+{
+#if DIAG
+    diagnostic();
+#else
+    os_start(service,keys,archive);
+#endif
 }

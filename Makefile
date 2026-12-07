@@ -1,3 +1,5 @@
+DIAG ?= 0
+HZ ?= 1000
 REV ?= $(shell git rev-parse --short=12 HEAD)
 IMAGE ?= samplebridge-build:c031
 
@@ -9,7 +11,7 @@ image:
 build: image
 	docker run --rm -v "$(CURDIR):/workspace" -w /workspace \
 		--user "$(shell id -u):$(shell id -g)" $(IMAGE) \
-		make -C firmware all REV=$(REV)
+		make -C firmware all REV=$(REV) HZ=$(HZ) DIAG=$(DIAG)
 
 clean:
 	$(MAKE) -C firmware clean
