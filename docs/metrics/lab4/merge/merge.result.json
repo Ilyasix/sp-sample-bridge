@@ -1,0 +1,264 @@
+{
+  "scenario": "merge",
+  "boot": [
+    "c05a670e90d6",
+    "2733",
+    "0",
+    "0",
+    "0",
+    "0"
+  ],
+  "first_z": [
+    20361,
+    104,
+    1000
+  ],
+  "events": {
+    "BOOT": 1,
+    "FIRST": 1,
+    "D": 262,
+    "H": 35,
+    "OK": 262,
+    "PAUSED": 7,
+    "MARK": 34,
+    "RESUMED": 7,
+    "STAT": 8,
+    "TASKS": 1,
+    "TASK": 4,
+    "STACK": 4,
+    "RT": 4,
+    "LOAD": 1
+  },
+  "elapsed_ms": 34001,
+  "heartbeat_ms": {
+    "n": 34,
+    "min": 998,
+    "mean": 1000.029,
+    "max": 1002,
+    "p99": 1002
+  },
+  "fw": "e785e7f74631452934068d9259d2df916328962c577a27c076d89a7cbc5eb9d9",
+  "sample_spacing_ms": {
+    "n": 261,
+    "min": 50,
+    "mean": 130.264,
+    "max": 3050,
+    "p99": 3050
+  },
+  "confirmed_ms": {
+    "n": 262,
+    "min": 8,
+    "mean": 10.969,
+    "max": 41,
+    "p99": 18
+  },
+  "retry_ms": null,
+  "timeout_ms": null,
+  "stats": {
+    "key": {
+      "n": 17020,
+      "min_us": 29,
+      "avg_us": 31,
+      "max_us": 64,
+      "jmin_us": -89,
+      "jmax_us": 158,
+      "miss": 0,
+      "gaps": 17019
+    },
+    "rate": {
+      "n": 1702,
+      "min_us": 104,
+      "avg_us": 109,
+      "max_us": 115,
+      "jmin_us": -2736,
+      "jmax_us": 2736,
+      "miss": 0,
+      "gaps": 1701
+    },
+    "sample": {
+      "n": 681,
+      "min_us": 29,
+      "avg_us": 3315,
+      "max_us": 10398,
+      "jmin_us": -559,
+      "jmax_us": 397,
+      "miss": 0,
+      "gaps": 680
+    },
+    "retry": {
+      "n": 6519,
+      "min_us": 29,
+      "avg_us": 35,
+      "max_us": 91,
+      "jmin_us": -4253,
+      "jmax_us": 12719,
+      "miss": 286,
+      "gaps": 6518
+    },
+    "command": {
+      "n": 276,
+      "min_us": 1270,
+      "avg_us": 2319,
+      "max_us": 2801,
+      "jmin_us": 0,
+      "jmax_us": 0,
+      "miss": 0,
+      "gaps": 0
+    },
+    "store": {
+      "n": 0,
+      "min_us": 0,
+      "avg_us": 0,
+      "max_us": 0,
+      "jmin_us": 0,
+      "jmax_us": 0,
+      "miss": 0,
+      "gaps": 0
+    },
+    "heart": {
+      "n": 35,
+      "min_us": 6460,
+      "avg_us": 8033,
+      "max_us": 8477,
+      "jmin_us": -1758,
+      "jmax_us": 1758,
+      "miss": 0,
+      "gaps": 34
+    },
+    "loop": {
+      "n": 30903,
+      "min_us": 161,
+      "avg_us": 306,
+      "max_us": 17818,
+      "jmin_us": 0,
+      "jmax_us": 0,
+      "miss": 0,
+      "gaps": 0
+    }
+  },
+  "fails": {
+    "retry": 0,
+    "reaction": 0
+  },
+  "max_ack_us": 7189,
+  "max_cmd_us": 4546,
+  "duration_us": 34039974,
+  "work_us": 4122509,
+  "load_pct": 12.1108,
+  "msp_B": 360,
+  "ore": 0,
+  "overflow": 0,
+  "rxpeak": 8,
+  "txerr": 0,
+  "crc_verified": 262,
+  "last": [
+    34027,
+    262,
+    261,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    34,
+    20,
+    0,
+    0,
+    360,
+    4095,
+    20,
+    4546,
+    7189,
+    0,
+    0
+  ],
+  "balance": [
+    262,
+    262,
+    0,
+    0,
+    0
+  ],
+  "faults": [],
+  "journal": [],
+  "verified_records": 0,
+  "save_us": null,
+  "return_codes": [],
+  "width_us": {
+    "LED": {
+      "n": 17,
+      "min": 999964.4,
+      "mean": 1001021.543,
+      "max": 1017699.6,
+      "p99": 1017699.6
+    },
+    "MARK": {
+      "n": 34,
+      "min": 820000.0,
+      "mean": 825134.933,
+      "max": 994587.725,
+      "p99": 994587.725
+    },
+    "SAMPLE": {
+      "n": 684,
+      "min": 2.5,
+      "mean": 3312.476,
+      "max": 10377.65,
+      "p99": 8773.975
+    },
+    "STORE": null,
+    "DUMP": null,
+    "CMD": {
+      "n": 277,
+      "min": 1236.825,
+      "mean": 2602.956,
+      "max": 90001.225,
+      "p99": 2744.35
+    },
+    "ADC": {
+      "n": 1708,
+      "min": 64.175,
+      "mean": 64.179,
+      "max": 71.6,
+      "p99": 64.175
+    },
+    "IMU": {
+      "n": 268,
+      "min": 2490.7,
+      "mean": 4271.114,
+      "max": 4337.225,
+      "p99": 4337.225
+    }
+  },
+  "reaction_us": {
+    "n": 34,
+    "min": 20483.375,
+    "mean": 20836.232,
+    "max": 21185.625,
+    "p99": 21185.625
+  },
+  "stimuli": 34,
+  "led_edges": 34,
+  "within_dump": 0,
+  "responded_in_test": 0,
+  "missed_presses": 0,
+  "vcd_minus_log_us": {
+    "n": 34,
+    "min": -4249.3,
+    "mean": 589.761,
+    "max": 3668.625,
+    "p99": 3668.625
+  },
+  "sha256": {
+    "diagram.json": "d8e8738e80b5ae9c5f4d0b48129d232cf1d4606893f0fdaa704f3c68b53dc7be",
+    "firmware.sha256": "270bfd2b7c3bcaefd5072318dfa5f5f6321fb367a590a9307791b125ea68e654",
+    "commands.jsonl": "326371defd3fd154b4684d6532bfba9bd6508613ba10adb714d528e83b14e412",
+    "uart.raw": "b873a46cbf8cbaba3db9e82a7deef39b8ec67fbae0c3d78e5b44103acffde8d0",
+    "trace.vcd": "41bcfb935b1baa5ba318a2c97a96a6bc2a3dbf082511af1c9d3c804367d8c029",
+    "wokwi.toml": "5cab33dabb988f8bab8188058d1539f123c8067996ca204866ed098e8f5bcce1"
+  },
+  "adc_first_us": 19728.675,
+  "validated": true
+}

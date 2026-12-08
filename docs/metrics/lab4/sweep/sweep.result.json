@@ -1,0 +1,321 @@
+{
+  "scenario": "sweep",
+  "boot": [
+    "c05a670e90d6",
+    "2733",
+    "0",
+    "0",
+    "0",
+    "0"
+  ],
+  "first_z": [
+    20361,
+    104,
+    1000
+  ],
+  "events": {
+    "BOOT": 1,
+    "FIRST": 1,
+    "D": 823,
+    "H": 299,
+    "OK": 811,
+    "MARK": 41,
+    "ERR": 29,
+    "FULL": 10,
+    "DUP": 3,
+    "STAT": 8,
+    "TASKS": 1,
+    "TASK": 4,
+    "STACK": 4,
+    "RT": 4,
+    "LOAD": 1
+  },
+  "elapsed_ms": 41001,
+  "heartbeat_ms": {
+    "n": 298,
+    "min": 8,
+    "mean": 137.587,
+    "max": 1000,
+    "p99": 1000
+  },
+  "fw": "e785e7f74631452934068d9259d2df916328962c577a27c076d89a7cbc5eb9d9",
+  "sample_spacing_ms": {
+    "n": 820,
+    "min": 39,
+    "mean": 49.999,
+    "max": 59,
+    "p99": 58
+  },
+  "confirmed_ms": {
+    "n": 811,
+    "min": 8,
+    "mean": 17.059,
+    "max": 334,
+    "p99": 189
+  },
+  "retry_ms": {
+    "n": 12,
+    "min": 180,
+    "mean": 180.583,
+    "max": 182,
+    "p99": 182
+  },
+  "timeout_ms": null,
+  "stats": {
+    "key": {
+      "n": 20520,
+      "min_us": 29,
+      "avg_us": 30,
+      "max_us": 65,
+      "jmin_us": -89,
+      "jmax_us": 158,
+      "miss": 0,
+      "gaps": 20519
+    },
+    "rate": {
+      "n": 2052,
+      "min_us": 103,
+      "avg_us": 113,
+      "max_us": 606,
+      "jmin_us": -15183,
+      "jmax_us": 16730,
+      "miss": 0,
+      "gaps": 2051
+    },
+    "sample": {
+      "n": 821,
+      "min_us": 6439,
+      "avg_us": 8586,
+      "max_us": 10398,
+      "jmin_us": -8414,
+      "jmax_us": 8340,
+      "miss": 0,
+      "gaps": 820
+    },
+    "retry": {
+      "n": 7071,
+      "min_us": 29,
+      "avg_us": 42,
+      "max_us": 4192,
+      "jmin_us": -4547,
+      "jmax_us": 15635,
+      "miss": 1135,
+      "gaps": 7070
+    },
+    "command": {
+      "n": 1100,
+      "min_us": 593,
+      "avg_us": 3911,
+      "max_us": 10659,
+      "jmin_us": 0,
+      "jmax_us": 0,
+      "miss": 0,
+      "gaps": 0
+    },
+    "store": {
+      "n": 0,
+      "min_us": 0,
+      "avg_us": 0,
+      "max_us": 0,
+      "jmin_us": 0,
+      "jmax_us": 0,
+      "miss": 0,
+      "gaps": 0
+    },
+    "heart": {
+      "n": 42,
+      "min_us": 6460,
+      "avg_us": 8646,
+      "max_us": 9666,
+      "jmin_us": -269,
+      "jmax_us": 818,
+      "miss": 0,
+      "gaps": 41
+    },
+    "loop": {
+      "n": 29689,
+      "min_us": 161,
+      "avg_us": 613,
+      "max_us": 21270,
+      "jmin_us": 0,
+      "jmax_us": 0,
+      "miss": 0,
+      "gaps": 0
+    }
+  },
+  "fails": {
+    "retry": 0,
+    "reaction": 0
+  },
+  "max_ack_us": 311718,
+  "max_cmd_us": 311384,
+  "duration_us": 41040964,
+  "work_us": 12885109,
+  "load_pct": 31.3957,
+  "msp_B": 360,
+  "ore": 0,
+  "overflow": 675,
+  "rxpeak": 255,
+  "txerr": 0,
+  "crc_verified": 823,
+  "last": [
+    41027,
+    821,
+    810,
+    0,
+    10,
+    1,
+    12,
+    0,
+    3,
+    0,
+    41,
+    0,
+    0,
+    675,
+    360,
+    4095,
+    20,
+    311384,
+    311718,
+    0,
+    0
+  ],
+  "balance": [
+    821,
+    811,
+    0,
+    10,
+    0
+  ],
+  "faults": [],
+  "journal": [],
+  "verified_records": 0,
+  "save_us": null,
+  "return_codes": [],
+  "width_us": {
+    "LED": {
+      "n": 21,
+      "min": 999979.15,
+      "mean": 1000822.293,
+      "max": 1017684.85,
+      "p99": 1017684.85
+    },
+    "MARK": {
+      "n": 41,
+      "min": 820000.0,
+      "mean": 824258.237,
+      "max": 994587.725,
+      "p99": 994587.725
+    },
+    "SAMPLE": {
+      "n": 827,
+      "min": 6413.4,
+      "mean": 8552.887,
+      "max": 10377.65,
+      "p99": 9126.85
+    },
+    "STORE": null,
+    "DUMP": null,
+    "CMD": {
+      "n": 1101,
+      "min": 566.075,
+      "mean": 3954.629,
+      "max": 93203.15,
+      "p99": 10002.475
+    },
+    "ADC": {
+      "n": 2065,
+      "min": 62.075,
+      "mean": 66.43,
+      "max": 534.075,
+      "p99": 71.5
+    },
+    "IMU": {
+      "n": 830,
+      "min": 2490.7,
+      "mean": 4291.139,
+      "max": 5334.425,
+      "p99": 4680.075
+    }
+  },
+  "reaction_us": {
+    "n": 41,
+    "min": 20337.55,
+    "mean": 20754.205,
+    "max": 21170.875,
+    "p99": 21170.875
+  },
+  "stimuli": 41,
+  "led_edges": 41,
+  "within_dump": 0,
+  "responded_in_test": 0,
+  "missed_presses": 0,
+  "vcd_minus_log_us": {
+    "n": 41,
+    "min": -4481.45,
+    "mean": -3916.673,
+    "max": -3161.125,
+    "p99": -3161.125
+  },
+  "sha256": {
+    "diagram.json": "d8e8738e80b5ae9c5f4d0b48129d232cf1d4606893f0fdaa704f3c68b53dc7be",
+    "firmware.sha256": "270bfd2b7c3bcaefd5072318dfa5f5f6321fb367a590a9307791b125ea68e654",
+    "commands.jsonl": "c51a29b2f46e52f0221b22953bec6942d6fea5589e7e9ce7e37c932c2c8782f1",
+    "uart.raw": "20703f377260c3198ff0d28c16c9a102723593d1cbc16c820ea377a1c95672e6",
+    "trace.vcd": "553797c1ed767bb85c2532af4d1a09027778921d7db38ad5217bc1b410dee45b",
+    "wokwi.toml": "5cab33dabb988f8bab8188058d1539f123c8067996ca204866ed098e8f5bcce1"
+  },
+  "adc_first_us": 19728.675,
+  "bursts": {
+    "1": {
+      "last": 6038,
+      "responses": 12,
+      "cumulative_ore": 0,
+      "cumulative_drops": 0,
+      "max_cmd_us": 9434,
+      "max_ack_us": 6431
+    },
+    "4": {
+      "last": 12076,
+      "responses": 30,
+      "cumulative_ore": 0,
+      "cumulative_drops": 0,
+      "max_cmd_us": 45010,
+      "max_ack_us": 7583
+    },
+    "8": {
+      "last": 18114,
+      "responses": 54,
+      "cumulative_ore": 0,
+      "cumulative_drops": 0,
+      "max_cmd_us": 90889,
+      "max_ack_us": 54891
+    },
+    "16": {
+      "last": 24212,
+      "responses": 102,
+      "cumulative_ore": 0,
+      "cumulative_drops": 0,
+      "max_cmd_us": 181605,
+      "max_ack_us": 150108
+    },
+    "40": {
+      "last": 30051,
+      "responses": 22,
+      "cumulative_ore": 0,
+      "cumulative_drops": 39,
+      "max_cmd_us": 181605,
+      "max_ack_us": 150380
+    },
+    "80": {
+      "last": 36084,
+      "responses": 73,
+      "cumulative_ore": 0,
+      "cumulative_drops": 652,
+      "max_cmd_us": 311384,
+      "max_ack_us": 311718
+    }
+  },
+  "validated": true
+}

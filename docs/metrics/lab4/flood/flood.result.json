@@ -1,0 +1,333 @@
+{
+  "scenario": "flood",
+  "boot": [
+    "c05a670e90d6",
+    "2733",
+    "0",
+    "0",
+    "0",
+    "0"
+  ],
+  "first_z": [
+    20361,
+    104,
+    1000
+  ],
+  "events": {
+    "BOOT": 1,
+    "FIRST": 1,
+    "D": 821,
+    "H": 310,
+    "OK": 815,
+    "ERR": 30,
+    "ROW": 1152,
+    "MARK": 36,
+    "FULL": 6,
+    "STAT": 8,
+    "TASKS": 1,
+    "TASK": 4,
+    "STACK": 4,
+    "RT": 4,
+    "LOAD": 1
+  },
+  "elapsed_ms": 41000,
+  "heartbeat_ms": {
+    "n": 309,
+    "min": 8,
+    "mean": 132.686,
+    "max": 1000,
+    "p99": 1000
+  },
+  "fw": "e785e7f74631452934068d9259d2df916328962c577a27c076d89a7cbc5eb9d9",
+  "sample_spacing_ms": {
+    "n": 820,
+    "min": 38,
+    "mean": 49.999,
+    "max": 61,
+    "p99": 58
+  },
+  "confirmed_ms": {
+    "n": 815,
+    "min": 8,
+    "mean": 19.398,
+    "max": 208,
+    "p99": 157
+  },
+  "retry_ms": {
+    "n": 6,
+    "min": 180,
+    "mean": 182.167,
+    "max": 184,
+    "p99": 184
+  },
+  "timeout_ms": null,
+  "stats": {
+    "key": {
+      "n": 20520,
+      "min_us": 28,
+      "avg_us": 30,
+      "max_us": 72,
+      "jmin_us": -134,
+      "jmax_us": 158,
+      "miss": 0,
+      "gaps": 20519
+    },
+    "rate": {
+      "n": 2052,
+      "min_us": 102,
+      "avg_us": 114,
+      "max_us": 572,
+      "jmin_us": -15179,
+      "jmax_us": 16637,
+      "miss": 0,
+      "gaps": 2051
+    },
+    "sample": {
+      "n": 821,
+      "min_us": 6419,
+      "avg_us": 11005,
+      "max_us": 19152,
+      "jmin_us": -10630,
+      "jmax_us": 10632,
+      "miss": 0,
+      "gaps": 820
+    },
+    "retry": {
+      "n": 6421,
+      "min_us": 28,
+      "avg_us": 47,
+      "max_us": 13908,
+      "jmin_us": -4593,
+      "jmax_us": 24979,
+      "miss": 1785,
+      "gaps": 6420
+    },
+    "command": {
+      "n": 1149,
+      "min_us": 165,
+      "avg_us": 6338,
+      "max_us": 13087,
+      "jmin_us": 0,
+      "jmax_us": 0,
+      "miss": 0,
+      "gaps": 0
+    },
+    "store": {
+      "n": 0,
+      "min_us": 0,
+      "avg_us": 0,
+      "max_us": 0,
+      "jmin_us": 0,
+      "jmax_us": 0,
+      "miss": 0,
+      "gaps": 0
+    },
+    "heart": {
+      "n": 42,
+      "min_us": 6462,
+      "avg_us": 8745,
+      "max_us": 9457,
+      "jmin_us": -177,
+      "jmax_us": 0,
+      "miss": 0,
+      "gaps": 41
+    },
+    "loop": {
+      "n": 24478,
+      "min_us": 163,
+      "avg_us": 912,
+      "max_us": 23264,
+      "jmin_us": 0,
+      "jmax_us": 0,
+      "miss": 0,
+      "gaps": 0
+    }
+  },
+  "fails": {
+    "retry": 0,
+    "reaction": 0
+  },
+  "max_ack_us": 150322,
+  "max_cmd_us": 181273,
+  "duration_us": 41040783,
+  "work_us": 17854724,
+  "load_pct": 43.5048,
+  "msp_B": 360,
+  "ore": 0,
+  "overflow": 1321,
+  "rxpeak": 255,
+  "txerr": 0,
+  "crc_verified": 821,
+  "last": [
+    41026,
+    821,
+    814,
+    0,
+    6,
+    1,
+    6,
+    0,
+    0,
+    0,
+    36,
+    0,
+    0,
+    1321,
+    360,
+    4095,
+    20,
+    181273,
+    150322,
+    0,
+    0
+  ],
+  "balance": [
+    821,
+    815,
+    0,
+    6,
+    0
+  ],
+  "faults": [],
+  "journal": [],
+  "verified_records": 0,
+  "save_us": null,
+  "return_codes": [],
+  "width_us": {
+    "LED": {
+      "n": 18,
+      "min": 847995.75,
+      "mean": 1011746.229,
+      "max": 1137987.775,
+      "p99": 1137987.775
+    },
+    "MARK": {
+      "n": 36,
+      "min": 667939.725,
+      "mean": 830995.828,
+      "max": 1049150.45,
+      "p99": 1049150.45
+    },
+    "SAMPLE": {
+      "n": 826,
+      "min": 6392.55,
+      "mean": 10959.648,
+      "max": 19125.95,
+      "p99": 17938.8
+    },
+    "STORE": null,
+    "DUMP": {
+      "n": 36,
+      "min": 599274.75,
+      "mean": 624886.6,
+      "max": 641799.175,
+      "p99": 641799.175
+    },
+    "CMD": {
+      "n": 1150,
+      "min": 129.825,
+      "mean": 6374.724,
+      "max": 94747.875,
+      "p99": 12864.825
+    },
+    "ADC": {
+      "n": 2063,
+      "min": 61.8,
+      "mean": 66.091,
+      "max": 487.1,
+      "p99": 96.725
+    },
+    "IMU": {
+      "n": 829,
+      "min": 2490.7,
+      "mean": 4290.424,
+      "max": 5042.375,
+      "p99": 4680.025
+    }
+  },
+  "reaction_us": {
+    "n": 36,
+    "min": 20027.25,
+    "mean": 21006.96,
+    "max": 21989.775,
+    "p99": 21989.775
+  },
+  "stimuli": 36,
+  "led_edges": 36,
+  "within_dump": 36,
+  "responded_in_test": 36,
+  "missed_presses": 0,
+  "vcd_minus_log_us": {
+    "n": 36,
+    "min": -8665.6,
+    "mean": -1182.863,
+    "max": 3602.225,
+    "p99": 3602.225
+  },
+  "sha256": {
+    "diagram.json": "f471e849c813d5e2ca691a26fbcd5fafcd40c1b5569d12bdd27b3024c0d2078d",
+    "firmware.sha256": "270bfd2b7c3bcaefd5072318dfa5f5f6321fb367a590a9307791b125ea68e654",
+    "commands.jsonl": "60d6672f9d765d9c647524876f26b2a33c753bc7744526a1162b06be6d1e076c",
+    "uart.raw": "ff310935b4b5230519fa2d3024b46d3f292b99d11827e1a68a7ef5f2e9f96c72",
+    "trace.vcd": "7b70b0027812702c939c3b6b9f6080b406bab17021563ad6c8db3db0c4d2d346",
+    "wokwi.toml": "5cab33dabb988f8bab8188058d1539f123c8067996ca204866ed098e8f5bcce1"
+  },
+  "adc_first_us": 19728.675,
+  "example_us": [
+    20243319.0,
+    20883874.75,
+    20250780.0,
+    20272769.775
+  ],
+  "bursts": {
+    "1": {
+      "last": 6040,
+      "responses": 12,
+      "cumulative_ore": 0,
+      "cumulative_drops": 0,
+      "max_cmd_us": 9508,
+      "max_ack_us": 10464
+    },
+    "4": {
+      "last": 12077,
+      "responses": 30,
+      "cumulative_ore": 0,
+      "cumulative_drops": 0,
+      "max_cmd_us": 45357,
+      "max_ack_us": 10464
+    },
+    "8": {
+      "last": 18115,
+      "responses": 54,
+      "cumulative_ore": 0,
+      "cumulative_drops": 0,
+      "max_cmd_us": 89668,
+      "max_ack_us": 54260
+    },
+    "16": {
+      "last": 24212,
+      "responses": 102,
+      "cumulative_ore": 0,
+      "cumulative_drops": 0,
+      "max_cmd_us": 181273,
+      "max_ack_us": 150322
+    },
+    "40": {
+      "last": 30062,
+      "responses": 24,
+      "cumulative_ore": 0,
+      "cumulative_drops": 43,
+      "max_cmd_us": 181273,
+      "max_ack_us": 150322
+    },
+    "80": {
+      "last": 36183,
+      "responses": 82,
+      "cumulative_ore": 0,
+      "cumulative_drops": 1321,
+      "max_cmd_us": 181273,
+      "max_ack_us": 150322
+    }
+  },
+  "validated": true
+}

@@ -1,0 +1,440 @@
+{
+ "revision": "lab3",
+ "objects": {
+  "startup_stm32c031xx.o": {
+   "flash": 274,
+   "ram": 0
+  },
+  "motion.o": {
+   "flash": 160,
+   "ram": 0
+  },
+  "controls.o": {
+   "flash": 184,
+   "ram": 0
+  },
+  "journal.o": {
+   "flash": 214,
+   "ram": 0
+  },
+  "window.o": {
+   "flash": 544,
+   "ram": 0
+  },
+  "bench.o": {
+   "flash": 948,
+   "ram": 1348
+  },
+  "inputs.o": {
+   "flash": 330,
+   "ram": 100
+  },
+  "measure.o": {
+   "flash": 621,
+   "ram": 384
+  },
+  "product.o": {
+   "flash": 1919,
+   "ram": 209
+  },
+  "wire.o": {
+   "flash": 616,
+   "ram": 0
+  },
+  "stm32c0xx_hal_adc.o": {
+   "flash": 1880,
+   "ram": 0
+  },
+  "main.o": {
+   "flash": 398,
+   "ram": 220
+  },
+  "stm32c0xx_it.o": {
+   "flash": 28,
+   "ram": 0
+  },
+  "stm32c0xx_hal_msp.o": {
+   "flash": 272,
+   "ram": 0
+  },
+  "stm32c0xx_hal.o": {
+   "flash": 148,
+   "ram": 12
+  },
+  "stm32c0xx_hal_cortex.o": {
+   "flash": 160,
+   "ram": 0
+  },
+  "stm32c0xx_hal_rcc.o": {
+   "flash": 1128,
+   "ram": 0
+  },
+  "stm32c0xx_hal_rcc_ex.o": {
+   "flash": 276,
+   "ram": 0
+  },
+  "stm32c0xx_hal_flash.o": {
+   "flash": 316,
+   "ram": 24
+  },
+  "stm32c0xx_hal_gpio.o": {
+   "flash": 444,
+   "ram": 0
+  },
+  "stm32c0xx_hal_i2c.o": {
+   "flash": 172,
+   "ram": 0
+  },
+  "stm32c0xx_hal_i2c_ex.o": {
+   "flash": 148,
+   "ram": 0
+  },
+  "stm32c0xx_hal_uart.o": {
+   "flash": 1035,
+   "ram": 0
+  },
+  "system_stm32c0xx.o": {
+   "flash": 116,
+   "ram": 4
+  }
+ },
+ "large": {
+  "isr_vector": [
+   "startup_stm32c031xx.o",
+   192
+  ],
+  "text.motion_init": [
+   "motion.o",
+   76
+  ],
+  "text.select_rate": [
+   "controls.o",
+   148
+  ],
+  "text.checkpoint": [
+   "journal.o",
+   80
+  ],
+  "text.offer": [
+   "window.o",
+   200
+  ],
+  "text.overdue": [
+   "window.o",
+   84
+  ],
+  "text.confirm": [
+   "window.o",
+   150
+  ],
+  "text.serial_init": [
+   "bench.o",
+   72
+  ],
+  "text.USART2_IRQHandler": [
+   "bench.o",
+   144
+  ],
+  "text.serial_line": [
+   "bench.o",
+   280
+  ],
+  "text.send_line": [
+   "bench.o",
+   160
+  ],
+  "text.save_snapshot": [
+   "bench.o",
+   116
+  ],
+  "text.inputs_init": [
+   "inputs.o",
+   216
+  ],
+  "text.knob": [
+   "inputs.o",
+   84
+  ],
+  "text.elapsed": [
+   "measure.o",
+   88
+  ],
+  "text.due": [
+   "measure.o",
+   184
+  ],
+  "text.metrics": [
+   "measure.o",
+   212
+  ],
+  "text.status": [
+   "product.o",
+   208
+  ],
+  "text.notify": [
+   "product.o",
+   88
+  ],
+  "text.product": [
+   "product.o",
+   1244
+  ],
+  "text.octet": [
+   "wire.o",
+   164
+  ],
+  "text.start": [
+   "wire.o",
+   88
+  ],
+  "text.wire_init": [
+   "wire.o",
+   80
+  ],
+  "text.board_i2c": [
+   "wire.o",
+   216
+  ],
+  "text.HAL_ADC_Init": [
+   "stm32c0xx_hal_adc.o",
+   596
+  ],
+  "text.HAL_ADC_PollForConversion": [
+   "stm32c0xx_hal_adc.o",
+   188
+  ],
+  "text.HAL_ADC_ConfigChannel": [
+   "stm32c0xx_hal_adc.o",
+   556
+  ],
+  "text.ADC_ConversionStop": [
+   "stm32c0xx_hal_adc.o",
+   88
+  ],
+  "text.ADC_Enable": [
+   "stm32c0xx_hal_adc.o",
+   172
+  ],
+  "text.HAL_ADC_Start": [
+   "stm32c0xx_hal_adc.o",
+   92
+  ],
+  "text.ADC_Disable": [
+   "stm32c0xx_hal_adc.o",
+   112
+  ],
+  "text.HAL_ADC_Stop": [
+   "stm32c0xx_hal_adc.o",
+   60
+  ],
+  "text.SystemClock_Config": [
+   "main.o",
+   82
+  ],
+  "text.startup.main": [
+   "main.o",
+   312
+  ],
+  "text.HAL_I2C_MspInit": [
+   "stm32c0xx_hal_msp.o",
+   132
+  ],
+  "text.HAL_UART_MspInit": [
+   "stm32c0xx_hal_msp.o",
+   92
+  ],
+  "text.HAL_InitTick": [
+   "stm32c0xx_hal.o",
+   80
+  ],
+  "text.HAL_NVIC_SetPriority": [
+   "stm32c0xx_hal_cortex.o",
+   84
+  ],
+  "text.HAL_RCC_OscConfig": [
+   "stm32c0xx_hal_rcc.o",
+   660
+  ],
+  "text.HAL_RCC_GetSysClockFreq": [
+   "stm32c0xx_hal_rcc.o",
+   72
+  ],
+  "text.HAL_RCC_ClockConfig": [
+   "stm32c0xx_hal_rcc.o",
+   356
+  ],
+  "text.HAL_RCCEx_PeriphCLKConfig": [
+   "stm32c0xx_hal_rcc_ex.o",
+   276
+  ],
+  "text.FLASH_WaitForLastOperation": [
+   "stm32c0xx_hal_flash.o",
+   96
+  ],
+  "text.HAL_FLASH_Program": [
+   "stm32c0xx_hal_flash.o",
+   104
+  ],
+  "text.HAL_GPIO_Init": [
+   "stm32c0xx_hal_gpio.o",
+   360
+  ],
+  "text.HAL_I2C_Init": [
+   "stm32c0xx_hal_i2c.o",
+   172
+  ],
+  "text.HAL_I2CEx_ConfigAnalogFilter": [
+   "stm32c0xx_hal_i2c_ex.o",
+   76
+  ],
+  "text.HAL_I2CEx_ConfigDigitalFilter": [
+   "stm32c0xx_hal_i2c_ex.o",
+   72
+  ],
+  "text.UART_SetConfig": [
+   "stm32c0xx_hal_uart.o",
+   380
+  ],
+  "text.UART_AdvFeatureConfig": [
+   "stm32c0xx_hal_uart.o",
+   208
+  ],
+  "text.UART_WaitOnFlagUntilTimeout": [
+   "stm32c0xx_hal_uart.o",
+   208
+  ],
+  "text.UART_CheckIdleState": [
+   "stm32c0xx_hal_uart.o",
+   108
+  ],
+  "text.HAL_UART_Init": [
+   "stm32c0xx_hal_uart.o",
+   104
+  ],
+  "text.Reset_Handler": [
+   "startup_stm32c031xx.o",
+   80
+  ],
+  "rodata.status.str1.1": [
+   "product.o",
+   65
+  ],
+  "rodata.product.str1.1": [
+   "product.o",
+   220
+  ],
+  "rodata.AHBPrescTable": [
+   "system_stm32c0xx.o",
+   64
+  ],
+  "bss.ends": [
+   "bench.o",
+   1024
+  ],
+  "bss.rx": [
+   "bench.o",
+   256
+  ],
+  "bss.rate_adc": [
+   "inputs.o",
+   100
+  ],
+  "bss.stats": [
+   "measure.o",
+   384
+  ],
+  "bss.window": [
+   "product.o",
+   148
+  ],
+  "bss.hi2c1": [
+   "main.o",
+   76
+  ],
+  "bss.huart2": [
+   "main.o",
+   144
+  ],
+  "debug_info": [
+   "system_stm32c0xx.o",
+   957
+  ],
+  "debug_abbrev": [
+   "system_stm32c0xx.o",
+   283
+  ],
+  "debug_loc": [
+   "system_stm32c0xx.o",
+   63
+  ],
+  "debug_aranges": [
+   "stm32c0xx_hal_uart.o",
+   512
+  ],
+  "debug_ranges": [
+   "stm32c0xx_hal_uart.o",
+   1128
+  ],
+  "debug_line": [
+   "startup_stm32c031xx.o",
+   119
+  ],
+  "debug_str": [
+   "system_stm32c0xx.o",
+   61
+  ],
+  "debug_frame": [
+   "stm32c0xx_hal_uart.o",
+   1840
+  ]
+ },
+ "lines": {
+  "firmware/App/controls.c": 27,
+  "firmware/App/controls.h": 11,
+  "firmware/App/journal.c": 30,
+  "firmware/App/journal.h": 12,
+  "firmware/App/window.c": 90,
+  "firmware/App/window.h": 26,
+  "firmware/Devices/motion.c": 23,
+  "firmware/Devices/motion.h": 7,
+  "firmware/Platform/bench.c": 127,
+  "firmware/Platform/bench.h": 15,
+  "firmware/Platform/inputs.c": 43,
+  "firmware/Platform/inputs.h": 9,
+  "firmware/Platform/measure.c": 41,
+  "firmware/Platform/measure.h": 12,
+  "firmware/Platform/product.c": 140,
+  "firmware/Platform/wire.c": 70
+ },
+ "sloc": 683,
+ "sections": {
+  "isr_vector": 192,
+  "text": 13672,
+  "vfp11_veneer": 0,
+  "v4_bx": 0,
+  "iplt": 0,
+  "RamFunc": 56,
+  "rodata": 660,
+  "ARM": 8,
+  "rel.dyn": 0,
+  "preinit_array": 0,
+  "init_array": 4,
+  "fini_array": 4,
+  "data": 12,
+  "tm_clone_table": 0,
+  "igot.plt": 0,
+  "bss": 2332,
+  "_user_heap_stack": 1540,
+  "journal": 2048,
+  "ARM.attributes": 40,
+  "comment": 51,
+  "debug_info": 101498,
+  "debug_abbrev": 16526,
+  "debug_loc": 65161,
+  "debug_aranges": 3448,
+  "debug_ranges": 6152,
+  "debug_line": 72548,
+  "debug_str": 18291,
+  "debug_frame": 8808
+ }
+}

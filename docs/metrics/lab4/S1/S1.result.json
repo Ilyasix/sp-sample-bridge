@@ -1,0 +1,237 @@
+{
+  "scenario": "S1",
+  "boot": [
+    "c05a670e90d6",
+    "2733",
+    "0",
+    "0",
+    "0",
+    "0"
+  ],
+  "first_z": [
+    20358,
+    104,
+    1000
+  ],
+  "events": {
+    "BOOT": 1,
+    "FIRST": 1,
+    "D": 2011,
+    "H": 403,
+    "OK": 2011,
+    "STAT": 8,
+    "TASKS": 1,
+    "TASK": 4,
+    "STACK": 4,
+    "RT": 4,
+    "LOAD": 1
+  },
+  "elapsed_ms": 402000,
+  "heartbeat_ms": {
+    "n": 402,
+    "min": 997,
+    "mean": 1000.0,
+    "max": 1003,
+    "p99": 1002
+  },
+  "fw": "e785e7f74631452934068d9259d2df916328962c577a27c076d89a7cbc5eb9d9",
+  "sample_spacing_ms": {
+    "n": 2010,
+    "min": 199,
+    "mean": 200.0,
+    "max": 200,
+    "p99": 200
+  },
+  "confirmed_ms": {
+    "n": 2011,
+    "min": 5,
+    "mean": 11.229,
+    "max": 132,
+    "p99": 16
+  },
+  "retry_ms": null,
+  "timeout_ms": null,
+  "stats": {
+    "key": {
+      "n": 201021,
+      "min_us": 28,
+      "avg_us": 30,
+      "max_us": 66,
+      "jmin_us": -119,
+      "jmax_us": 158,
+      "miss": 0,
+      "gaps": 201020
+    },
+    "rate": {
+      "n": 20102,
+      "min_us": 103,
+      "avg_us": 107,
+      "max_us": 113,
+      "jmin_us": -4000,
+      "jmax_us": 4000,
+      "miss": 0,
+      "gaps": 20101
+    },
+    "sample": {
+      "n": 2011,
+      "min_us": 7970,
+      "avg_us": 8952,
+      "max_us": 10396,
+      "jmin_us": -160,
+      "jmax_us": 0,
+      "miss": 0,
+      "gaps": 2010
+    },
+    "retry": {
+      "n": 78007,
+      "min_us": 29,
+      "avg_us": 35,
+      "max_us": 460,
+      "jmin_us": -3815,
+      "jmax_us": 11932,
+      "miss": 2399,
+      "gaps": 78006
+    },
+    "command": {
+      "n": 2011,
+      "min_us": 1272,
+      "avg_us": 2544,
+      "max_us": 3103,
+      "jmin_us": 0,
+      "jmax_us": 0,
+      "miss": 0,
+      "gaps": 0
+    },
+    "store": {
+      "n": 0,
+      "min_us": 0,
+      "avg_us": 0,
+      "max_us": 0,
+      "jmin_us": 0,
+      "jmax_us": 0,
+      "miss": 0,
+      "gaps": 0
+    },
+    "heart": {
+      "n": 403,
+      "min_us": 6100,
+      "avg_us": 7641,
+      "max_us": 7919,
+      "jmin_us": -3247,
+      "jmax_us": 3474,
+      "miss": 0,
+      "gaps": 402
+    },
+    "loop": {
+      "n": 376425,
+      "min_us": 161,
+      "avg_us": 268,
+      "max_us": 17031,
+      "jmin_us": 0,
+      "jmax_us": 0,
+      "miss": 0,
+      "gaps": 0
+    }
+  },
+  "fails": {
+    "retry": 0,
+    "reaction": 0
+  },
+  "max_ack_us": 9077,
+  "max_cmd_us": 0,
+  "duration_us": 402042237,
+  "work_us": 37398268,
+  "load_pct": 9.3021,
+  "msp_B": 360,
+  "ore": 0,
+  "overflow": 0,
+  "rxpeak": 9,
+  "txerr": 0,
+  "crc_verified": 2011,
+  "last": [
+    402026,
+    2011,
+    2010,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    360,
+    0,
+    5,
+    0,
+    9077,
+    0,
+    0
+  ],
+  "balance": [
+    2011,
+    2011,
+    0,
+    0,
+    0
+  ],
+  "faults": [],
+  "journal": [],
+  "verified_records": 0,
+  "save_us": null,
+  "return_codes": [],
+  "width_us": {
+    "LED": null,
+    "MARK": null,
+    "SAMPLE": {
+      "n": 2011,
+      "min": 7943.95,
+      "mean": 8925.59,
+      "max": 10376.15,
+      "p99": 9563.075
+    },
+    "STORE": null,
+    "DUMP": null,
+    "CMD": {
+      "n": 2012,
+      "min": 1239.425,
+      "mean": 2558.788,
+      "max": 94631.875,
+      "p99": 3029.3
+    },
+    "ADC": {
+      "n": 20104,
+      "min": 64.175,
+      "mean": 64.175,
+      "max": 71.6,
+      "p99": 64.175
+    },
+    "IMU": {
+      "n": 2014,
+      "min": 2490.7,
+      "mean": 4309.521,
+      "max": 4311.475,
+      "p99": 4311.475
+    }
+  },
+  "reaction_us": null,
+  "stimuli": 0,
+  "led_edges": 0,
+  "within_dump": 0,
+  "responded_in_test": 0,
+  "missed_presses": 0,
+  "vcd_minus_log_us": null,
+  "sha256": {
+    "diagram.json": "d848fb30139613f9ba3c8497a2a397ab7a17aa9cd8ed8cf4439ae2a08d5e8275",
+    "firmware.sha256": "270bfd2b7c3bcaefd5072318dfa5f5f6321fb367a590a9307791b125ea68e654",
+    "commands.jsonl": "fe2fbf819a452df1411d646ebbbfea73784a10fc7ad06ebce3cd444fe9da5eb6",
+    "uart.raw": "1e01af119cd9e72b4600d322895978bf0ed954184edf6a72065b248918aebc1d",
+    "trace.vcd": "07c7ee68e40064f5e2712daefb16bc660f92c5ed9dd1cbca27ad82a76f76a5ee",
+    "wokwi.toml": "c743559f5764c312076c02c345bdbbc02f1097372f10ef7c1dd87c5f28e9f5a9"
+  },
+  "adc_first_us": 19728.675,
+  "validated": true
+}

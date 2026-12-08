@@ -1,0 +1,647 @@
+{
+ "revision": "c05a670e90d6",
+ "objects": {
+  "startup_stm32c031xx.o": {
+   "flash": 274,
+   "ram": 0
+  },
+  "tasks.o": {
+   "flash": 3647,
+   "ram": 888
+  },
+  "list.o": {
+   "flash": 104,
+   "ram": 0
+  },
+  "queue.o": {
+   "flash": 1536,
+   "ram": 0
+  },
+  "port.o": {
+   "flash": 512,
+   "ram": 4
+  },
+  "portasm.o": {
+   "flash": 166,
+   "ram": 0
+  },
+  "motion.o": {
+   "flash": 160,
+   "ram": 0
+  },
+  "controls.o": {
+   "flash": 184,
+   "ram": 0
+  },
+  "journal.o": {
+   "flash": 214,
+   "ram": 0
+  },
+  "window.o": {
+   "flash": 544,
+   "ram": 0
+  },
+  "bench.o": {
+   "flash": 988,
+   "ram": 1348
+  },
+  "inputs.o": {
+   "flash": 330,
+   "ram": 100
+  },
+  "measure.o": {
+   "flash": 625,
+   "ram": 384
+  },
+  "os.o": {
+   "flash": 1131,
+   "ram": 3912
+  },
+  "product.o": {
+   "flash": 2183,
+   "ram": 213
+  },
+  "wire.o": {
+   "flash": 616,
+   "ram": 0
+  },
+  "stm32c0xx_hal_adc.o": {
+   "flash": 1880,
+   "ram": 0
+  },
+  "main.o": {
+   "flash": 398,
+   "ram": 220
+  },
+  "stm32c0xx_it.o": {
+   "flash": 30,
+   "ram": 0
+  },
+  "stm32c0xx_hal_msp.o": {
+   "flash": 272,
+   "ram": 0
+  },
+  "stm32c0xx_hal.o": {
+   "flash": 148,
+   "ram": 12
+  },
+  "stm32c0xx_hal_cortex.o": {
+   "flash": 160,
+   "ram": 0
+  },
+  "stm32c0xx_hal_rcc.o": {
+   "flash": 1128,
+   "ram": 0
+  },
+  "stm32c0xx_hal_rcc_ex.o": {
+   "flash": 276,
+   "ram": 0
+  },
+  "stm32c0xx_hal_flash.o": {
+   "flash": 316,
+   "ram": 24
+  },
+  "stm32c0xx_hal_gpio.o": {
+   "flash": 444,
+   "ram": 0
+  },
+  "stm32c0xx_hal_i2c.o": {
+   "flash": 172,
+   "ram": 0
+  },
+  "stm32c0xx_hal_i2c_ex.o": {
+   "flash": 148,
+   "ram": 0
+  },
+  "stm32c0xx_hal_uart.o": {
+   "flash": 1035,
+   "ram": 0
+  },
+  "system_stm32c0xx.o": {
+   "flash": 116,
+   "ram": 4
+  }
+ },
+ "large": {
+  "isr_vector": [
+   "startup_stm32c031xx.o",
+   192
+  ],
+  "text.prvAddCurrentTaskToDelayedList": [
+   "tasks.o",
+   144
+  ],
+  "text.xTaskCreateStatic": [
+   "tasks.o",
+   452
+  ],
+  "text.eTaskGetState": [
+   "tasks.o",
+   116
+  ],
+  "text.vTaskStartScheduler": [
+   "tasks.o",
+   124
+  ],
+  "text.xTaskIncrementTick": [
+   "tasks.o",
+   356
+  ],
+  "text.xTaskResumeAll": [
+   "tasks.o",
+   280
+  ],
+  "text.xTaskDelayUntil": [
+   "tasks.o",
+   120
+  ],
+  "text.vTaskSwitchContext": [
+   "tasks.o",
+   212
+  ],
+  "text.xTaskRemoveFromEventList": [
+   "tasks.o",
+   200
+  ],
+  "text.xTaskCheckForTimeOut": [
+   "tasks.o",
+   112
+  ],
+  "text.vTaskGetInfo": [
+   "tasks.o",
+   164
+  ],
+  "text.uxTaskGetSystemState": [
+   "tasks.o",
+   148
+  ],
+  "text.xTaskPriorityInherit": [
+   "tasks.o",
+   140
+  ],
+  "text.xTaskPriorityDisinherit": [
+   "tasks.o",
+   136
+  ],
+  "text.vTaskPriorityDisinheritAfterTimeout": [
+   "tasks.o",
+   156
+  ],
+  "text.ulTaskGenericNotifyTake": [
+   "tasks.o",
+   164
+  ],
+  "text.xTaskGenericNotify": [
+   "tasks.o",
+   284
+  ],
+  "text.prvCopyDataToQueue": [
+   "queue.o",
+   118
+  ],
+  "text.prvUnlockQueue": [
+   "queue.o",
+   106
+  ],
+  "text.xQueueGenericReset": [
+   "queue.o",
+   170
+  ],
+  "text.xQueueGenericCreateStatic": [
+   "queue.o",
+   114
+  ],
+  "text.xQueueGenericSend": [
+   "queue.o",
+   312
+  ],
+  "text.xQueueReceive": [
+   "queue.o",
+   284
+  ],
+  "text.xQueueSemaphoreTake": [
+   "queue.o",
+   336
+  ],
+  "text.pxPortInitialiseStack": [
+   "port.o",
+   160
+  ],
+  "text.xPortStartScheduler": [
+   "port.o",
+   116
+  ],
+  "text.PendSV_Handler": [
+   "portasm.o",
+   68
+  ],
+  "text.motion_init": [
+   "motion.o",
+   76
+  ],
+  "text.select_rate": [
+   "controls.o",
+   148
+  ],
+  "text.checkpoint": [
+   "journal.o",
+   80
+  ],
+  "text.offer": [
+   "window.o",
+   200
+  ],
+  "text.overdue": [
+   "window.o",
+   84
+  ],
+  "text.confirm": [
+   "window.o",
+   150
+  ],
+  "text.putc_uart": [
+   "bench.o",
+   60
+  ],
+  "text.serial_init": [
+   "bench.o",
+   72
+  ],
+  "text.USART2_IRQHandler": [
+   "bench.o",
+   144
+  ],
+  "text.serial_line": [
+   "bench.o",
+   280
+  ],
+  "text.send_line": [
+   "bench.o",
+   168
+  ],
+  "text.save_snapshot": [
+   "bench.o",
+   116
+  ],
+  "text.inputs_init": [
+   "inputs.o",
+   216
+  ],
+  "text.knob": [
+   "inputs.o",
+   84
+  ],
+  "text.elapsed": [
+   "measure.o",
+   88
+  ],
+  "text.due": [
+   "measure.o",
+   184
+  ],
+  "text.metrics": [
+   "measure.o",
+   216
+  ],
+  "text.report.isra.0": [
+   "os.o",
+   60
+  ],
+  "text.switched": [
+   "os.o",
+   108
+  ],
+  "text.SysTick_Handler": [
+   "os.o",
+   64
+  ],
+  "text.lock_tx": [
+   "os.o",
+   92
+  ],
+  "text.os_report": [
+   "os.o",
+   228
+  ],
+  "text.os_start": [
+   "os.o",
+   288
+  ],
+  "text.archive": [
+   "product.o",
+   108
+  ],
+  "text.keys": [
+   "product.o",
+   124
+  ],
+  "text.status": [
+   "product.o",
+   208
+  ],
+  "text.service": [
+   "product.o",
+   1248
+  ],
+  "text.notify": [
+   "product.o",
+   88
+  ],
+  "text.octet": [
+   "wire.o",
+   164
+  ],
+  "text.start": [
+   "wire.o",
+   88
+  ],
+  "text.wire_init": [
+   "wire.o",
+   80
+  ],
+  "text.board_i2c": [
+   "wire.o",
+   216
+  ],
+  "text.HAL_ADC_Init": [
+   "stm32c0xx_hal_adc.o",
+   596
+  ],
+  "text.HAL_ADC_PollForConversion": [
+   "stm32c0xx_hal_adc.o",
+   188
+  ],
+  "text.HAL_ADC_ConfigChannel": [
+   "stm32c0xx_hal_adc.o",
+   556
+  ],
+  "text.ADC_ConversionStop": [
+   "stm32c0xx_hal_adc.o",
+   88
+  ],
+  "text.ADC_Enable": [
+   "stm32c0xx_hal_adc.o",
+   172
+  ],
+  "text.HAL_ADC_Start": [
+   "stm32c0xx_hal_adc.o",
+   92
+  ],
+  "text.ADC_Disable": [
+   "stm32c0xx_hal_adc.o",
+   112
+  ],
+  "text.HAL_ADC_Stop": [
+   "stm32c0xx_hal_adc.o",
+   60
+  ],
+  "text.SystemClock_Config": [
+   "main.o",
+   82
+  ],
+  "text.startup.main": [
+   "main.o",
+   312
+  ],
+  "text.HAL_I2C_MspInit": [
+   "stm32c0xx_hal_msp.o",
+   132
+  ],
+  "text.HAL_UART_MspInit": [
+   "stm32c0xx_hal_msp.o",
+   92
+  ],
+  "text.HAL_InitTick": [
+   "stm32c0xx_hal.o",
+   80
+  ],
+  "text.HAL_NVIC_SetPriority": [
+   "stm32c0xx_hal_cortex.o",
+   84
+  ],
+  "text.HAL_RCC_OscConfig": [
+   "stm32c0xx_hal_rcc.o",
+   660
+  ],
+  "text.HAL_RCC_GetSysClockFreq": [
+   "stm32c0xx_hal_rcc.o",
+   72
+  ],
+  "text.HAL_RCC_ClockConfig": [
+   "stm32c0xx_hal_rcc.o",
+   356
+  ],
+  "text.HAL_RCCEx_PeriphCLKConfig": [
+   "stm32c0xx_hal_rcc_ex.o",
+   276
+  ],
+  "text.FLASH_WaitForLastOperation": [
+   "stm32c0xx_hal_flash.o",
+   96
+  ],
+  "text.HAL_FLASH_Program": [
+   "stm32c0xx_hal_flash.o",
+   104
+  ],
+  "text.HAL_GPIO_Init": [
+   "stm32c0xx_hal_gpio.o",
+   360
+  ],
+  "text.HAL_I2C_Init": [
+   "stm32c0xx_hal_i2c.o",
+   172
+  ],
+  "text.HAL_I2CEx_ConfigAnalogFilter": [
+   "stm32c0xx_hal_i2c_ex.o",
+   76
+  ],
+  "text.HAL_I2CEx_ConfigDigitalFilter": [
+   "stm32c0xx_hal_i2c_ex.o",
+   72
+  ],
+  "text.UART_SetConfig": [
+   "stm32c0xx_hal_uart.o",
+   380
+  ],
+  "text.UART_AdvFeatureConfig": [
+   "stm32c0xx_hal_uart.o",
+   208
+  ],
+  "text.UART_WaitOnFlagUntilTimeout": [
+   "stm32c0xx_hal_uart.o",
+   208
+  ],
+  "text.UART_CheckIdleState": [
+   "stm32c0xx_hal_uart.o",
+   108
+  ],
+  "text.HAL_UART_Init": [
+   "stm32c0xx_hal_uart.o",
+   104
+  ],
+  "text.Reset_Handler": [
+   "startup_stm32c031xx.o",
+   80
+  ],
+  "rodata.os_report.str1.1": [
+   "os.o",
+   69
+  ],
+  "rodata.status.str1.1": [
+   "product.o",
+   65
+  ],
+  "rodata.service.str1.1": [
+   "product.o",
+   213
+  ],
+  "rodata.AHBPrescTable": [
+   "system_stm32c0xx.o",
+   64
+  ],
+  "bss.pxReadyTasksLists": [
+   "tasks.o",
+   140
+  ],
+  "bss.uxIdleTaskStack.2": [
+   "tasks.o",
+   512
+  ],
+  "bss.xIdleTaskTCB.3": [
+   "tasks.o",
+   92
+  ],
+  "bss.ends": [
+   "bench.o",
+   1024
+  ],
+  "bss.rx": [
+   "bench.o",
+   256
+  ],
+  "bss.rate_adc": [
+   "inputs.o",
+   100
+  ],
+  "bss.stats": [
+   "measure.o",
+   384
+  ],
+  "bss.mailbox": [
+   "os.o",
+   80
+  ],
+  "bss.stacks": [
+   "os.o",
+   3136
+  ],
+  "bss.state.0": [
+   "os.o",
+   216
+  ],
+  "bss.tasks": [
+   "os.o",
+   276
+  ],
+  "bss.uart_storage": [
+   "os.o",
+   80
+  ],
+  "bss.window": [
+   "product.o",
+   148
+  ],
+  "bss.hi2c1": [
+   "main.o",
+   76
+  ],
+  "bss.huart2": [
+   "main.o",
+   144
+  ],
+  "debug_info": [
+   "system_stm32c0xx.o",
+   957
+  ],
+  "debug_abbrev": [
+   "system_stm32c0xx.o",
+   283
+  ],
+  "debug_loc": [
+   "system_stm32c0xx.o",
+   63
+  ],
+  "debug_aranges": [
+   "stm32c0xx_hal_uart.o",
+   512
+  ],
+  "debug_ranges": [
+   "stm32c0xx_hal_uart.o",
+   1128
+  ],
+  "debug_line": [
+   "startup_stm32c031xx.o",
+   119
+  ],
+  "debug_str": [
+   "system_stm32c0xx.o",
+   61
+  ],
+  "debug_frame": [
+   "stm32c0xx_hal_uart.o",
+   1840
+  ]
+ },
+ "lines": {
+  "firmware/App/controls.c": 27,
+  "firmware/App/controls.h": 11,
+  "firmware/App/journal.c": 30,
+  "firmware/App/journal.h": 12,
+  "firmware/App/window.c": 90,
+  "firmware/App/window.h": 26,
+  "firmware/Devices/motion.c": 23,
+  "firmware/Devices/motion.h": 7,
+  "firmware/Platform/FreeRTOSConfig.h": 38,
+  "firmware/Platform/bench.c": 130,
+  "firmware/Platform/bench.h": 16,
+  "firmware/Platform/inputs.c": 43,
+  "firmware/Platform/inputs.h": 9,
+  "firmware/Platform/measure.c": 43,
+  "firmware/Platform/measure.h": 12,
+  "firmware/Platform/os.c": 117,
+  "firmware/Platform/os.h": 18,
+  "firmware/Platform/product.c": 179,
+  "firmware/Platform/wire.c": 70
+ },
+ "sloc": 901,
+ "sections": {
+  "isr_vector": 192,
+  "text": 20980,
+  "vfp11_veneer": 0,
+  "v4_bx": 0,
+  "iplt": 0,
+  "RamFunc": 56,
+  "rodata": 796,
+  "ARM": 8,
+  "rel.dyn": 0,
+  "preinit_array": 0,
+  "init_array": 4,
+  "fini_array": 4,
+  "data": 20,
+  "tm_clone_table": 0,
+  "igot.plt": 0,
+  "bss": 7140,
+  "_user_heap_stack": 1540,
+  "journal": 2048,
+  "ARM.attributes": 40,
+  "comment": 51,
+  "debug_info": 131909,
+  "debug_abbrev": 20294,
+  "debug_loc": 86455,
+  "debug_aranges": 4576,
+  "debug_ranges": 8320,
+  "debug_line": 93971,
+  "debug_str": 24976,
+  "debug_frame": 11952
+ }
+}
