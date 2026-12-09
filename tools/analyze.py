@@ -53,6 +53,7 @@ def process(folder,case):
     resets=[];io=[];mem=[];tries=[];faults=[];saves=[];valid_crc=0
     last=seq=pending=merge=0
     held=False
+    attempts=[]; replies=[]; admitted=[]; rejected=[]; timed_out=[]; at_stats=None
     for idx,line in enumerate(raw.decode('ascii').splitlines(),1):
         p=line.split()
         if not p:continue
@@ -62,6 +63,7 @@ def process(folder,case):
             boot=p
             continue
         if kind=='STAT':
+            if at_stats is None:at_stats=[seq,len(acks),len(outs),events['FULL'],len(live)]
             stats[p[0]]=dict(zip('n min_us avg_us max_us jmin_us jmax_us miss gaps'.split(),map(int,p[1:])))
             continue
         if kind in ('TASKS','STACK','QSTAT','TRACE','RT','TASK','Q','CPU'):continue
@@ -73,11 +75,12 @@ def process(folder,case):
             assert checksum(a)==crc and checksum([n,stamp,mg^1,flag])!=crc,(idx,a)
             assert 980<=mg<=1020
             valid_crc+=1
+            attempts.append(n)
             if attempt==1:
                 assert n==seq+1 and n not in live and not held,(idx,a)
                 assert flag==pending,(idx,a,pending)
                 pending=0
-                seq=n;first[n]=now
+                seq=n;first[n]=now;admitted.append(n)
                 measure.append(stamp)
             else:
                 old=live[n]
@@ -87,17 +90,19 @@ def process(folder,case):
             assert len(live)<=3
         elif kind=='FULL':
             assert a[0]==seq+1 and len(live)==3 and not held
-            seq=a[0];measure.append(a[1])
+            seq=a[0];rejected.append(seq);measure.append(a[1])
         elif kind in ('OK','TIMEOUT'):
             n,now,ms=a
             old=live.pop(n)
             if kind=='OK':
                 assert now-first[n]==ms
-                acks.append(ms)
+                acks.append(ms);replies.append(n)
             else:
                 assert old[5]==3
-                outs.append(now-old[6])
-        elif kind in ('STRAY','DUP'):assert a[0] not in live
+                timed_out.append(n);outs.append(now-old[6])
+        elif kind in ('STRAY','DUP'):
+            assert a[0] not in live
+            replies.append(a[0])
         elif kind=='H':
             assert len(a)==21
             if a[1:7]!=[seq,events['OK'],events['TIMEOUT'],events['FULL'],len(live),len(delays)]:
@@ -160,8 +165,18 @@ def process(folder,case):
         assert len(falls)==len(led)==len(marks)>=6
         assert len(saves)==len(image)>0 and len(stats)>=8
         assert all(a[0]==j for j,a in enumerate(saves))
-        assert all(b-a==1 for a,b in zip(first,list(first)[1:]))
-        assert events['FULL']==events['TIMEOUT']==events['FAULT']==0
+        # FULL consumes a number but emits no D. Verify every number,
+        # including these omissions, independently against the ACK sender.
+        assert sorted(admitted+rejected)==list(range(1,seq+1))
+        commands=[json.loads(r)[1] for r in (folder/'commands.jsonl').read_text().splitlines()]
+        sent_ack=[int(c.split()[1]) for c in commands if c.startswith('ACK ')]
+        assert attempts==sent_ack
+        assert replies==sent_ack[:len(replies)]
+        assert set(sent_ack[len(replies):]).issubset(live)
+        assert events['FAULT']==0 and at_stats and at_stats[0]==sum(at_stats[1:])
+        result.update(at_stats=at_stats,ack_commands=len(sent_ack),ack_results=len(replies),
+                      full_ids=rejected,timeout_ids=timed_out,
+                      lossless=not rejected and not timed_out)
         assert first_z[1:]==[104,1000] and all(h[16]==10 for h in io)
     if case in ('sweep','flood'):
         result['bursts']={}

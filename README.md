@@ -18,3 +18,7 @@
 ## ЛР3. Передавач і приймач
 
 У версії lab3 виконати `make clean && make build REV=d329c1588abd`. Після запуску симуляції під’єднати один приймач `python3 -B tools/partner.py S1 402000 run/S1`. Без приймача видно повтори D і TIMEOUT. Команди вводити окремими рядками. ACK N підтверджує номер, STATUS повертає баланс, PAUSE та RESUME керують новими вибірками, SAVE записує знімок. Діагностика — STATS, DUMP та IMAGE. [Результати](docs/lab3-report.md) і [відтворення сценаріїв](docs/baseline-lab4.md).
+
+## ЛР4. FreeRTOS
+
+У версії lab4 виконати `make clean && make build REV=c05a670e90d6`. Збережено команди циклу, додано TASKS і STACK. Перед запуском дослідів переглянути [вимірювання і позначення](docs/comparison.md) та [опис задач](docs/rtos-design.md). [Звіт](docs/lab4-report.md).
