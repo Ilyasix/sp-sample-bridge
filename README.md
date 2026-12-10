@@ -22,3 +22,7 @@
 ## ЛР4. FreeRTOS
 
 У версії lab4 виконати `make clean && make build REV=c05a670e90d6`. Збережено команди циклу, додано TASKS і STACK. Перед запуском дослідів переглянути [вимірювання і позначення](docs/comparison.md) та [опис задач](docs/rtos-design.md). [Звіт](docs/lab4-report.md).
+
+## QP/C
+
+Використано [QP/C 8.1.6](https://github.com/QuantumLeaps/qpc/tree/1a078e8ff21e36ab7c3a2b98a09e43712f18ec9e) за [GPL-3.0-or-later](firmware/Middlewares/qpc/LICENSES/GPL-3.0-or-later.txt). У дереві є include, src/qf і ports/freertos. Власні ядра QP не використовуються. Виробник пропонує також комерційну ліцензію. Збережено FreeRTOS V11.1.0 з lab4.
