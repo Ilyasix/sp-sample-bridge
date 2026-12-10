@@ -30,18 +30,16 @@ HAL_StatusTypeDef inputs_init(void)
     if (rc != HAL_OK) return rc;
     ADC_ChannelConfTypeDef knob = {.Channel = ADC_CHANNEL_0,
         .Rank = ADC_RANK_CHANNEL_NUMBER, .SamplingTime = ADC_SAMPLINGTIME_COMMON_1};
-    return HAL_ADC_ConfigChannel(&rate_adc, &knob);
+    rc=HAL_ADC_ConfigChannel(&rate_adc, &knob);
+    if(rc==HAL_OK)rc=HAL_ADC_Start(&rate_adc);
+    return rc;
 }
-
-unsigned knob(void)
-{
-    unsigned code=4096;
-    HAL_GPIO_WritePin(GPIOA,GPIO_PIN_8,GPIO_PIN_SET);
-    if (HAL_ADC_Start(&rate_adc)==HAL_OK &&
-        HAL_ADC_PollForConversion(&rate_adc,2)==HAL_OK) code=HAL_ADC_GetValue(&rate_adc);
-    HAL_ADC_Stop(&rate_adc);
-    HAL_GPIO_WritePin(GPIOA,GPIO_PIN_8,GPIO_PIN_RESET);
-    return code;
+void convert_start(void){
+    GPIOA->BSRR=GPIO_PIN_8;
+    ADC1->CR |= ADC_CR_ADSTART;
 }
-
+unsigned convert_read(void){
+    GPIOA->BRR=GPIO_PIN_8;
+    return (ADC1->ISR&ADC_ISR_EOC)?ADC1->DR:4096;
+}
 int button(void) { return HAL_GPIO_ReadPin(GPIOA,GPIO_PIN_1)==GPIO_PIN_RESET; }

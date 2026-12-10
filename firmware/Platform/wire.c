@@ -26,9 +26,7 @@ static void half(void)
 static int rise(void)
 {
     drive(SCL,1);
-    for (unsigned i=0;i<100;i++)
-        if (GPIOB->IDR & GPIO_PIN_8) return 1;
-    return 0;
+    return !!(GPIOB->IDR & GPIO_PIN_8);
 }
 
 static Result start(void)

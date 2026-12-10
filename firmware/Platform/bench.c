@@ -25,10 +25,16 @@ uint32_t micros(void)
     return a*1000u+(SysTick->LOAD-val)/48u;
 }
 
-static volatile uint8_t head,tail,rx[256];
-static volatile uint32_t ends[256];
+
+/* Only Bridge publishes complete lines. TXE consumes the published prefix.
+   The ISR is the sole writer of tail and never changes head. */
+#define MASK 2047u
+static uint8_t tx[MASK+1];
+static volatile unsigned head,tail;
+static unsigned cursor,failed,direct;
 volatile unsigned ore,overflow,rxpeak,txerr;
-static volatile unsigned lost;
+unsigned backlog(void){return (head-tail)&MASK;}
+void emergency(void){__disable_irq();USART2->CR1 &= ~USART_CR1_TXEIE_TXFNFIE;direct=1;}
 void serial_init(void)
 {
     GPIO_InitTypeDef probe={.Pin=GPIO_PIN_0|GPIO_PIN_1|GPIO_PIN_2|GPIO_PIN_10|GPIO_PIN_11,
@@ -38,58 +44,54 @@ void serial_init(void)
     HAL_NVIC_SetPriority(USART2_IRQn,2,0);
     HAL_NVIC_EnableIRQ(USART2_IRQn);
 }
+
 void USART2_IRQHandler(void)
 {
-    if(USART2->ISR & USART_ISR_ORE) {
-        USART2->ICR=USART_ICR_ORECF;
-        ore++;lost++;
-    }
-    while(USART2->ISR & USART_ISR_RXNE_RXFNE) {
-        uint8_t b=USART2->RDR;
-        uint8_t h=head;
-        if((uint8_t)(h+1)==tail){overflow++;lost++;continue;}
-        rx[h]=b;
-        if(b=='\n') ends[h]=micros();
-        head=h+1;
-        if(b=='\n' && DIAG)wake_receiver();
-        unsigned used=(uint8_t)(head-tail);
-        if(used>rxpeak)rxpeak=used;
-    }
-}
-int serial_line(char *line,uint32_t *received)
-{
-    static unsigned n,discard,seen;
-    static char pending[34];
-    unsigned budget=64;
-    while(tail!=head && budget--){
-        uint8_t i=tail,c=rx[i];
-        if(seen!=lost){seen=lost;discard=1;n=0;tail=head;return 0;}
-        if(c=='\n')*received=ends[i];
-        tail=i+1;
-        if(c=='\r')continue;
+    static unsigned n,discard;
+    static char line[34];
+    BaseType_t w=pdFALSE;
+    uint32_t flags=USART2->ISR;
+    if(flags&USART_ISR_ORE){USART2->ICR=USART_ICR_ORECF;ore++;discard=1;}
+    if(flags&USART_ISR_RXNE_RXFNE){
+        uint8_t c=USART2->RDR;
         if(c=='\n'){
-            if(discard){discard=n=0;continue;}
-            if(!n)continue;
-            memcpy(line,pending,n);line[n]=0;n=0;
-            return 1;
+            unsigned end=micros();
+            if(!discard && n){
+                Message *m;
+                Q_NEW_X_FROM_ISR(m,Message,2,LINE);
+                if(m){
+                    m->stamp=end;memcpy(m->text,line,n);m->text[n]=0;
+                    if(!QACTIVE_POST_X_FROM_ISR(bridge,&m->super,3,&w,NULL))overflow+=n+1;
+                }else overflow+=n+1;
+            }else if(discard)overflow+=n+1;
+            n=discard=0;
+        }else if(c!='\r'){
+            if(c>=32 && c<127 && n<sizeof line-1)line[n++]=c;
+            else{discard=1;overflow++;}
+            if(n>rxpeak)rxpeak=n;
         }
-        if(n<sizeof pending-1 && c>=32 && c<127)pending[n++]=c;
-        else discard=1;
     }
-    return 0;
+    if(flags&USART_ISR_TXE_TXFNF){
+        if(head!=tail){USART2->TDR=tx[tail];tail=(tail+1)&MASK;}
+        else USART2->CR1 &= ~USART_CR1_TXEIE_TXFNFIE;
+    }
+    portYIELD_FROM_ISR(w);
 }
-
-static void putc_uart(char c)
-{
-    uint32_t start=HAL_GetTick();
-    while(!(USART2->ISR&USART_ISR_TXE_TXFNF)){
-        if(HAL_GetTick()-start>3 && !(USART2->ISR&USART_ISR_TXE_TXFNF)){txerr++;return;}
+static void putc_uart(char c){
+    if(direct){
+        /* Only the fatal error hooks execute with IRQs disabled. */
+        for(unsigned i=0;i<20000;i++){
+            if(USART2->ISR&USART_ISR_TXE_TXFNF){USART2->TDR=(uint8_t)c;return;}
+        }
+        return;
     }
-    USART2->TDR=(uint8_t)c;
+    unsigned next=(cursor+1)&MASK;
+    if(next==tail){failed=1;return;}
+    tx[cursor]=c;cursor=next;
 }
 void send_line(const char *format,...)
 {
-    lock_tx();
+    cursor=head;failed=0;
     va_list ap;
     va_start(ap,format);
     for(;*format;format++){
@@ -111,25 +113,33 @@ void send_line(const char *format,...)
             while(i)putc_uart(digits[--i]);
         }
     }
-    va_end(ap);putc_uart('\r');putc_uart('\n');unlock_tx();
+    va_end(ap);putc_uart('\r');putc_uart('\n');
+    if(direct)return;
+    if(failed){txerr++;return;}
+    __DMB();head=cursor;
+    USART2->CR1 |= USART_CR1_TXEIE_TXFNFIE;
 }
 
 const Snapshot *const storage=(const Snapshot *)0x08007800u;
-int save_snapshot(const Snapshot *s)
+/* One doubleword per service event. Cancellation leaves the CRC unwritten. */
+int block_write(const Snapshot *s,int pos,unsigned i)
 {
-    int index=unused(storage);
-    if(index<0)return -1;
-    uint32_t base=(uint32_t)(storage+index);
-    if(HAL_FLASH_Unlock()!=HAL_OK)return -2;
-    int ok=1;
-    for(unsigned i=0;i<sizeof *s;i+=8){
-        uint64_t value;
-        memcpy(&value,(const uint8_t*)s+i,8);
-        if(HAL_FLASH_Program(FLASH_TYPEPROGRAM_DOUBLEWORD,base+i,value)!=HAL_OK){
-            ok=0;break;
-        }
+    if(pos<0)return -1;
+    if(i==0 && (FLASH->CR&FLASH_CR_LOCK) && HAL_FLASH_Unlock()!=HAL_OK)return -2;
+    if(FLASH->SR & FLASH_SR_BSY1)return 0;
+    CLEAR_BIT(FLASH->CR,FLASH_CR_PG);
+    if(FLASH->SR & FLASH_FLAG_SR_ERROR){
+        __HAL_FLASH_CLEAR_FLAG(FLASH_FLAG_SR_ERROR);
+        HAL_FLASH_Lock(); return -3;
     }
-    HAL_FLASH_Lock();
-    return ok && valid(storage+index) && !memcmp(storage+index,s,sizeof *s)?index:-3;
+    if(i==8){
+        HAL_FLASH_Lock();
+        return valid(storage+pos) && !memcmp(storage+pos,s,sizeof *s)?2:-3;
+    }
+    uint32_t words[2];
+    memcpy(words,(const uint8_t*)s+8*i,8);
+    volatile uint32_t *at=(volatile uint32_t *)(storage+pos)+2*i;
+    SET_BIT(FLASH->CR,FLASH_CR_PG);
+    at[0]=words[0];__ISB();at[1]=words[1];
+    return 1;
 }
-int serial_pending(void){return tail!=head;}

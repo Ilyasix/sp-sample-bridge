@@ -11,10 +11,10 @@
 #define configMAX_TASK_NAME_LEN 10
 #define configSUPPORT_STATIC_ALLOCATION 1
 #define configKERNEL_PROVIDED_STATIC_MEMORY 1
-#define configSUPPORT_DYNAMIC_ALLOCATION (DIAG==6)
+#define configSUPPORT_DYNAMIC_ALLOCATION 0
 #define configTOTAL_HEAP_SIZE 256
-#define configUSE_MALLOC_FAILED_HOOK (DIAG==6)
-#define configCHECK_FOR_STACK_OVERFLOW ((DIAG==3)?0:2)
+#define configUSE_MALLOC_FAILED_HOOK 0
+#define configCHECK_FOR_STACK_OVERFLOW 2
 #define configUSE_MUTEXES 1
 #define configUSE_IDLE_HOOK 0
 #define configUSE_TICK_HOOK 1
@@ -36,3 +36,6 @@ void outgoing(void);
 #define portGET_RUN_TIME_COUNTER_VALUE() micros()
 #define traceTASK_SWITCHED_IN() switched(pxCurrentTCB)
 #define traceTASK_SWITCHED_OUT() outgoing()
+
+void peak_rx(void const *q,unsigned used);
+#define traceQUEUE_RECEIVE(q) peak_rx(q,(q)->uxMessagesWaiting)

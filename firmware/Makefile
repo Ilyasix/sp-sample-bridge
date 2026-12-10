@@ -37,7 +37,8 @@ BUILD_DIR = build
 # C sources
 K = Middlewares/FreeRTOS
 P = $(K)/portable/GCC/ARM_CM0
-C_SOURCES = $(if $(filter-out 0,$(DIAG)),Experiments/rtos.c) $(K)/tasks.c $(K)/list.c $(K)/queue.c $(P)/port.c $(P)/portasm.c $(if $(filter 6,$(DIAG)),$(K)/portable/MemMang/heap_4.c)  \
+Q = Middlewares/qpc
+C_SOURCES = $(filter-out $(Q)/src/qf/qf_actq.c,$(wildcard $(Q)/src/qf/*.c)) $(Q)/ports/freertos/qf_port.c $(K)/tasks.c $(K)/list.c $(K)/queue.c $(P)/port.c $(P)/portasm.c   \
 $(wildcard Devices/*.c App/*.c Platform/*.c) \
 Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_adc.c \
 Drivers/STM32C0xx_HAL_Driver/Src/stm32c0xx_hal_adc_ex.c \
@@ -119,7 +120,7 @@ AS_INCLUDES =
 
 # C includes
 C_INCLUDES =  \
--I$(K)/include -I$(P) -ICore/Inc -IDevices -IApp -IPlatform \
+-I$(Q)/include -I$(Q)/ports/freertos -I$(K)/include -I$(P) -ICore/Inc -IDevices -IApp -IPlatform \
 -IDrivers/STM32C0xx_HAL_Driver/Inc \
 -IDrivers/STM32C0xx_HAL_Driver/Inc/Legacy \
 -IDrivers/CMSIS/Device/ST/STM32C0xx/Include \
@@ -200,3 +201,5 @@ clean:
 # Unused arguments in two ST implementations are conditional on device features.
 $(BUILD_DIR)/port.o: CFLAGS += -DSysTick_Handler=kernel_tick
 $(BUILD_DIR)/stm32c0xx_hal_pwr.o $(BUILD_DIR)/stm32c0xx_hal_flash_ex.o: CFLAGS += -Wno-unused-parameter
+
+$(BUILD_DIR)/qf_port.o: CFLAGS += -Wno-unused-parameter

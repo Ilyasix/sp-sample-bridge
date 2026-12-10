@@ -1,16 +1,7 @@
 #include "os.h"
-
-TaskHandle_t receiver;
-QueueHandle_t requests;
-volatile unsigned tick_on;
-static SemaphoreHandle_t uart;
-static StaticSemaphore_t uart_storage;
-static StaticQueue_t mailbox;
-static uint8_t data[4];
-static StaticTask_t tasks[3];
-static StackType_t stacks[384+160+240];
-static unsigned switches;
+static unsigned switches,peaks[3];
 static Span contention;
+volatile unsigned tick_on;
 Span tick_time,irq_wake,switch_time;
 void account(Span *s,unsigned dt)
 {
@@ -25,18 +16,35 @@ void switched(void *task)
 {
     if(leaving)account(&switch_time,micros()-leaving);
     switches++;
-    unsigned bits=task==tasks?1:task==tasks+1?2:task==tasks+2?4:0;
+    unsigned bits=task==bridge->thread?1:task==key->thread?2:task==archive->thread?4:0;
     GPIOB->BSRR=(bits<<12)|((7u^bits)<<28);
 }
-void vApplicationTickHook(void){}
+void trace_init(void){
+    GPIO_InitTypeDef pins={.Pin=GPIO_PIN_12|GPIO_PIN_13|GPIO_PIN_14,.Mode=GPIO_MODE_OUTPUT_PP};
+    HAL_GPIO_Init(GPIOB,&pins);
+}
+void peak_rx(void const *q,unsigned used){
+    unsigned i=q==bridge->eQueue?0:q==key->eQueue?1:2;
+    if(used>peaks[i])peaks[i]=used;
+}
+void observe_row(unsigned t){account(&contention,micros()-t);}
+void observe_irq(unsigned t){account(&irq_wake,micros()-t);}
+void QF_onStartup(void){__disable_irq();tick_on=1;}
+void QF_onCleanup(void){}
+Q_NORETURN Q_onError(char const * const mod,int_t const id){
+    emergency();send_line("ASSERT %s %u",mod,id);NVIC_SystemReset();
+}
+void vApplicationTickHook(void){
+    BaseType_t w=pdFALSE;
+    QTIMEEVT_TICK_FROM_ISR(0,&w,NULL);
+    portYIELD_FROM_ISR(w);
+}
 void kernel_tick(void);
 void SysTick_Handler(void)
 {
     HAL_IncTick();
     if(!tick_on)return;
-#if HZ==500
-    HAL_IncTick();
-#endif
+for(unsigned i=1;i<1000/HZ;i++)HAL_IncTick();
     unsigned start=micros();
     PROBE(11,1);
     kernel_tick();
@@ -46,37 +54,16 @@ void SysTick_Handler(void)
 void panic(unsigned line)
 {
     __disable_irq();
-    uart=NULL;
+    emergency();
     send_line("ASSERT %u",line);
     for(;;){}
 }
 void vApplicationStackOverflowHook(TaskHandle_t task,char *name)
 {
     (void)task;
-    uart=NULL;
+    emergency();
     send_line("OVERFLOW %s",name);
     for(;;){}
-}
-void lock_tx(void)
-{
-    if(!uart || !tick_on)return;
-    unsigned t=micros();
-    while(!xSemaphoreTake(uart,0)){
-        configASSERT(micros()-t<100000);
-        vTaskDelay(1);
-    }
-    account(&contention,micros()-t);
-}
-void unlock_tx(void)
-{
-    if(uart && tick_on)configASSERT(xSemaphoreGive(uart)==pdPASS);
-}
-void wake_receiver(void)
-{
-    if(!receiver || !tick_on)return;
-    BaseType_t wake=pdFALSE;
-    vTaskNotifyGiveFromISR(receiver,&wake);
-    portYIELD_FROM_ISR(wake);
 }
 static void report(const char *name,Span s)
 {
@@ -96,23 +83,8 @@ void os_report(void)
                   s->ulRunTimeCounter,(unsigned)s->eCurrentState);
         send_line("STACK %s %u",s->pcTaskName,(unsigned)s->usStackHighWaterMark*4);
     }
-    report("tick",before);report("mutex",contention);
+    send_line("QSTAT %u %u %u %u %u",peaks[0],peaks[1],peaks[2],
+              (unsigned)QF_getPoolMin(1),(unsigned)QF_getPoolFree(1));
+    report("tick",before);report("mutex",(Span){0});report("owner",contention);
     report("irq",irq_wake);report("switch",switch_time);
-}
-void os_start(void (*service)(void*),void (*keys)(void*),void (*dump)(void*))
-{
-    __HAL_RCC_GPIOB_CLK_ENABLE();
-    GPIO_InitTypeDef pins={.Pin=GPIO_PIN_12|GPIO_PIN_13|GPIO_PIN_14,.Mode=GPIO_MODE_OUTPUT_PP};
-    HAL_GPIO_Init(GPIOB,&pins);
-    uart=xSemaphoreCreateMutexStatic(&uart_storage);
-    requests=xQueueCreateStatic(4,1,data,&mailbox);
-    configASSERT(uart && requests);
-    receiver=xTaskCreateStatic(service,"bridge",384,NULL,2,stacks,tasks);
-    configASSERT(receiver);
-    configASSERT(xTaskCreateStatic(keys,"key",160,NULL,3,stacks+384,tasks+1));
-    configASSERT(xTaskCreateStatic(dump,"archive",240,NULL,1,stacks+544,tasks+2));
-    __disable_irq();
-    tick_on=1;
-    vTaskStartScheduler();
-    panic(__LINE__);
 }
