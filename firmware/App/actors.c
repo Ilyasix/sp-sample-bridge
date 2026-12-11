@@ -79,7 +79,7 @@ static QState waiting(Archive *me,QEvt const *e){
         if(Q_EVT_CAST(Message)->row.id!=me->session)return Q_HANDLED();
         observe_row(me->start);
         if(e->sig==ROW_FAIL || ++me->index==32)return Q_TRAN(&idle);
-        QTimeEvt_armX(&me->timer,MS(10),0);
+        QTimeEvt_armX(&me->timer,MS(1),0);
         return Q_HANDLED();
     case NEXT:request(me);return Q_HANDLED();
     case DUMP:return Q_HANDLED();
@@ -253,7 +253,7 @@ static QState paused(Bridge *me,QEvt const *e){
 static QState online(Bridge *me,QEvt const *e){
     if(e->sig==SERVICE){
         service(me,true);
-        if(me->failures>=3)return Q_TRAN(&fault);
+        if(me->failures>=3){send_line("TRACE FAULT %u",HAL_GetTick());return Q_TRAN(&fault);}
         return Q_HANDLED();
     }
     return Q_SUPER(&running);
