@@ -13,7 +13,7 @@ typedef struct {
     uint8_t id,imu_ok;
 } Bridge;
 typedef struct {QActive super; QTimeEvt timer; Controls pin;} Key;
-typedef struct {QActive super; QTimeEvt timer; unsigned start,index,session;} Archive;
+typedef struct {QActive super; QTimeEvt timer; unsigned start,index,session,ready;} Archive;
 static Bridge link;
 static Key contact;
 static Archive history;
@@ -55,9 +55,10 @@ static QState down(Key *me,QEvt const *e){
     return Q_SUPER(&QHsm_top);
 }
 static QState archive_init(Archive *me,QEvt const *e){
-    (void)e;return Q_TRAN(&idle);
+    (void)e;QTimeEvt_armX(&me->timer,MS(20),MS(20));return Q_TRAN(&idle);
 }
 static void request(Archive *me){
+    me->ready=0;
     Message *m=Q_NEW(Message,ROW_REQ);
     m->row.id=me->session;m->row.index=me->index;
     m->stamp=me->start=micros();
@@ -79,9 +80,9 @@ static QState waiting(Archive *me,QEvt const *e){
         if(Q_EVT_CAST(Message)->row.id!=me->session)return Q_HANDLED();
         observe_row(me->start);
         if(e->sig==ROW_FAIL || ++me->index==32)return Q_TRAN(&idle);
-        QTimeEvt_armX(&me->timer,MS(1),0);
+        me->ready=1;
         return Q_HANDLED();
-    case NEXT:request(me);return Q_HANDLED();
+    case NEXT:if(me->ready)request(me);return Q_HANDLED();
     case DUMP:return Q_HANDLED();
     case Q_EXIT_SIG:PROBE(2,0);return Q_HANDLED();
     default:return Q_SUPER(&QHsm_top);
