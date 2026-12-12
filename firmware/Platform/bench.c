@@ -45,28 +45,40 @@ void serial_init(void)
     HAL_NVIC_EnableIRQ(USART2_IRQn);
 }
 
+/* Hardware FIFO extension. Only IRQ2 publishes a slot; only SysTick
+   retires it. No kernel call can interrupt a tick-driven QP operation. */
+typedef struct {unsigned end,n; char line[34];} Received;
+static Received fifo[16];
+static volatile unsigned producer,consumer;
+void receive_tick(BaseType_t *w)
+{
+    for(unsigned budget=2;consumer!=producer && budget;budget--){
+        Received const *r=fifo+consumer;
+        Message *m;
+        Q_NEW_X_FROM_ISR(m,Message,2,LINE);
+        if(m){
+            m->stamp=r->end;memcpy(m->text,r->line,r->n+1);
+            if(!QACTIVE_POST_X_FROM_ISR(bridge,&m->super,3,w,NULL))overflow+=r->n+1;
+        }else overflow+=r->n+1;
+        consumer=(consumer+1)&15;
+    }
+}
 void USART2_IRQHandler(void)
 {
     static unsigned n,discard;
-    static char line[34];
-    BaseType_t w=pdFALSE;
     uint32_t flags=USART2->ISR;
     if(flags&USART_ISR_ORE){USART2->ICR=USART_ICR_ORECF;ore++;discard=1;}
     if(flags&USART_ISR_RXNE_RXFNE){
         uint8_t c=USART2->RDR;
+        Received *r=fifo+producer;
         if(c=='\n'){
-            unsigned end=micros();
-            if(!discard && n){
-                Message *m;
-                Q_NEW_X_FROM_ISR(m,Message,2,LINE);
-                if(m){
-                    m->stamp=end;memcpy(m->text,line,n);m->text[n]=0;
-                    if(!QACTIVE_POST_X_FROM_ISR(bridge,&m->super,3,&w,NULL))overflow+=n+1;
-                }else overflow+=n+1;
-            }else if(discard)overflow+=n+1;
+            unsigned next=(producer+1)&15;
+            if(!discard && n && next!=consumer){
+                r->end=micros();r->line[n]=0;r->n=n;__DMB();producer=next;
+            }else if(discard || n)overflow+=n+1;
             n=discard=0;
         }else if(c!='\r'){
-            if(c>=32 && c<127 && n<sizeof line-1)line[n++]=c;
+            if(c>=32 && c<127 && n<sizeof r->line-1)r->line[n++]=c;
             else{discard=1;overflow++;}
             if(n>rxpeak)rxpeak=n;
         }
@@ -75,7 +87,7 @@ void USART2_IRQHandler(void)
         if(head!=tail){USART2->TDR=tx[tail];tail=(tail+1)&MASK;}
         else USART2->CR1 &= ~USART_CR1_TXEIE_TXFNFIE;
     }
-    portYIELD_FROM_ISR(w);
+
 }
 static void putc_uart(char c){
     if(direct){

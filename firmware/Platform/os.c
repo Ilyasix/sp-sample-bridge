@@ -34,9 +34,11 @@ void QF_onCleanup(void){}
 Q_NORETURN Q_onError(char const * const mod,int_t const id){
     emergency();send_line("ASSERT %s %u",mod,id);NVIC_SystemReset();
 }
+void receive_tick(BaseType_t *w);
 void vApplicationTickHook(void){
     BaseType_t w=pdFALSE;
     QTIMEEVT_TICK_FROM_ISR(0,&w,NULL);
+    receive_tick(&w);
     portYIELD_FROM_ISR(w);
 }
 void kernel_tick(void);
