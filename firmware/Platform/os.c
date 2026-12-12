@@ -41,15 +41,41 @@ void vApplicationTickHook(void){
     receive_tick(&w);
     portYIELD_FROM_ISR(w);
 }
+/* On the simulator IRQ entry can be observed with PRIMASK=1.
+   A switch inside a queue operation would expose a partial update.
+   On ARM the pending interrupts are already held by the CPU. */
+static volatile unsigned deferred,maskedTicks;
+static unsigned yields,latched;
+void __real_vPortExitCritical(void);
+void __real_vPortYield(void);
+void __wrap_vPortYield(void){
+    if(!__get_IPSR() && __get_PRIMASK()){
+        deferred=1;
+        yields++;
+    }else __real_vPortYield();
+}
+void __wrap_vPortExitCritical(void){
+    __real_vPortExitCritical();
+    if(deferred && !__get_PRIMASK()){
+        deferred=0;
+        __real_vPortYield();
+    }
+}
 void kernel_tick(void);
 void SysTick_Handler(void)
 {
     HAL_IncTick();
     if(!tick_on)return;
-for(unsigned i=1;i<1000/HZ;i++)HAL_IncTick();
+    for(unsigned i=1;i<1000/HZ;i++)HAL_IncTick();
+    if(__get_PRIMASK()){
+        maskedTicks++;latched++;
+        return;
+    }
     unsigned start=micros();
     PROBE(11,1);
-    kernel_tick();
+    unsigned due=maskedTicks+1;
+    maskedTicks=0;
+    for(unsigned i=0;i<due;i++)kernel_tick();
     PROBE(11,0);
     account(&tick_time,micros()-start);
 }
@@ -87,6 +113,7 @@ void os_report(void)
     }
     send_line("QSTAT %u %u %u %u %u",peaks[0],peaks[1],peaks[2],
               (unsigned)QF_getPoolMin(1),(unsigned)QF_getPoolFree(1));
+    send_line("TRACE GUARD %u %u",yields,latched);
     report("tick",before);report("mutex",(Span){0});report("owner",contention);
     report("irq",irq_wake);report("switch",switch_time);
 }
