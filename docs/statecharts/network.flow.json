@@ -1,0 +1,67 @@
+{
+  "name": "network",
+  "version": 1,
+  "rows": [
+    "isr",
+    "bridge",
+    "users"
+  ],
+  "blocks": [
+    {
+      "id": "isr",
+      "label": "SysTick і буфер USART2",
+      "preferredWidth": 320
+    },
+    {
+      "id": "bridge",
+      "label": "Bridge · UART, Flash, I²C, ADC",
+      "preferredWidth": 320
+    },
+    {
+      "id": "users",
+      "label": "",
+      "border": false,
+      "arrangement": "row",
+      "children": [
+        "key",
+        "archive"
+      ]
+    },
+    {
+      "id": "key",
+      "label": "Key · PA1, PA5",
+      "preferredWidth": 150
+    },
+    {
+      "id": "archive",
+      "label": "Archive",
+      "preferredWidth": 160
+    }
+  ],
+  "connections": [
+    {
+      "id": "a",
+      "source": "isr",
+      "target": "bridge",
+      "label": "LINE, SERVICE"
+    },
+    {
+      "id": "b",
+      "source": "key",
+      "target": "bridge",
+      "label": "EDGE"
+    },
+    {
+      "id": "c",
+      "source": "bridge",
+      "target": "archive",
+      "label": "DUMP, відповідь"
+    },
+    {
+      "id": "d",
+      "source": "archive",
+      "target": "bridge",
+      "label": "ROW_REQ"
+    }
+  ]
+}

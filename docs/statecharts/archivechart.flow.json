@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "name": "archivechart",
+  "model": "directed",
+  "states": [
+    {
+      "id": "idle",
+      "label": "idle",
+      "initial": true
+    },
+    {
+      "id": "waiting",
+      "label": "waiting",
+      "initial": false
+    }
+  ],
+  "transitions": [
+    {
+      "id": "e0",
+      "source": "idle",
+      "target": "waiting",
+      "label": "DUMP / ROW_REQ"
+    },
+    {
+      "id": "e1",
+      "source": "waiting",
+      "target": "waiting",
+      "label": "NEXT · ready / ROW_REQ"
+    },
+    {
+      "id": "e2",
+      "source": "waiting",
+      "target": "idle",
+      "label": "ROW_FAIL або 32-й ROW_OK"
+    }
+  ]
+}

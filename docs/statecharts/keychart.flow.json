@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "name": "keychart",
+  "model": "directed",
+  "states": [
+    {
+      "id": "up",
+      "label": "up",
+      "initial": true
+    },
+    {
+      "id": "down",
+      "label": "down",
+      "initial": false
+    }
+  ],
+  "transitions": [
+    {
+      "id": "e0",
+      "source": "up",
+      "target": "down",
+      "label": "SCAN · 20 мс / LED, EDGE"
+    },
+    {
+      "id": "e1",
+      "source": "down",
+      "target": "up",
+      "label": "SCAN · 20 мс відпущено"
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "version": 1,
+  "name": "linkchart",
+  "model": "directed",
+  "states": [
+    {
+      "id": "online",
+      "label": "online",
+      "initial": true
+    },
+    {
+      "id": "fault",
+      "label": "fault",
+      "initial": false
+    },
+    {
+      "id": "paused",
+      "label": "paused",
+      "initial": false
+    }
+  ],
+  "transitions": [
+    {
+      "id": "e0",
+      "source": "online",
+      "target": "fault",
+      "label": "SERVICE · третій збій"
+    },
+    {
+      "id": "e1",
+      "source": "fault",
+      "target": "online",
+      "label": "SERVICE · Z дійсне"
+    },
+    {
+      "id": "e2",
+      "source": "online",
+      "target": "paused",
+      "label": "LINE · PAUSE"
+    },
+    {
+      "id": "e3",
+      "source": "fault",
+      "target": "paused",
+      "label": "LINE · PAUSE"
+    },
+    {
+      "id": "e4",
+      "source": "paused",
+      "target": "online",
+      "label": "LINE · RESUME"
+    },
+    {
+      "id": "e5",
+      "source": "fault",
+      "target": "online",
+      "label": "LINE · RESUME"
+    }
+  ]
+}
