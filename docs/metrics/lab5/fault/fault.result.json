@@ -1,0 +1,619 @@
+{
+  "scenario": "fault",
+  "boot": [
+    "bd7f71581c1f",
+    "3516",
+    "0",
+    "0",
+    "0",
+    "0"
+  ],
+  "first_z": [
+    1026860,
+    104,
+    1000
+  ],
+  "events": {
+    "BOOT": 1,
+    "FAULT": 32,
+    "H": 98,
+    "TRACE": 33,
+    "RECOVER": 32,
+    "FIRST": 1,
+    "D": 465,
+    "MARK": 94,
+    "OK": 465,
+    "STAT": 8,
+    "TASKS": 1,
+    "TASK": 4,
+    "STACK": 4,
+    "QSTAT": 1,
+    "RT": 5,
+    "LOAD": 1
+  },
+  "elapsed_ms": 94007,
+  "heartbeat_ms": {
+    "n": 97,
+    "min": 17,
+    "mean": 969.144,
+    "max": 1018,
+    "p99": 1018
+  },
+  "fw": "7020fd024065a8f3bb39cad6f9c92cd53f1193ead192e52dcaccbab4be8c8a9b",
+  "sample_spacing_ms": {
+    "n": 464,
+    "min": 100,
+    "mean": 200.431,
+    "max": 1200,
+    "p99": 1200
+  },
+  "confirmed_ms": {
+    "n": 465,
+    "min": 8,
+    "mean": 15.151,
+    "max": 118,
+    "p99": 58
+  },
+  "retry_ms": null,
+  "timeout_ms": null,
+  "stats": {
+    "key": {
+      "n": 47030,
+      "min_us": 74,
+      "avg_us": 82,
+      "max_us": 172,
+      "jmin_us": -1161,
+      "jmax_us": 1135,
+      "miss": 0,
+      "gaps": 47029
+    },
+    "rate": {
+      "n": 4703,
+      "min_us": 42,
+      "avg_us": 48,
+      "max_us": 756,
+      "jmin_us": -2510,
+      "jmax_us": 2510,
+      "miss": 0,
+      "gaps": 4702
+    },
+    "sample": {
+      "n": 625,
+      "min_us": 193,
+      "avg_us": 6208,
+      "max_us": 19641,
+      "jmin_us": -3,
+      "jmax_us": 13,
+      "miss": 0,
+      "gaps": 563
+    },
+    "retry": {
+      "n": 18689,
+      "min_us": 28,
+      "avg_us": 58,
+      "max_us": 744,
+      "jmin_us": -4385,
+      "jmax_us": 17517,
+      "miss": 123,
+      "gaps": 18688
+    },
+    "command": {
+      "n": 468,
+      "min_us": 428,
+      "avg_us": 946,
+      "max_us": 2624,
+      "jmin_us": 0,
+      "jmax_us": 0,
+      "miss": 0,
+      "gaps": 0
+    },
+    "store": {
+      "n": 0,
+      "min_us": 0,
+      "avg_us": 0,
+      "max_us": 0,
+      "jmin_us": 0,
+      "jmax_us": 0,
+      "miss": 0,
+      "gaps": 0
+    },
+    "heart": {
+      "n": 95,
+      "min_us": 2274,
+      "avg_us": 3175,
+      "max_us": 3653,
+      "jmin_us": -18571,
+      "jmax_us": 19346,
+      "miss": 0,
+      "gaps": 94
+    },
+    "loop": {
+      "n": 18812,
+      "min_us": 146,
+      "avg_us": 546,
+      "max_us": 22357,
+      "jmin_us": 0,
+      "jmax_us": 0,
+      "miss": 0,
+      "gaps": 0
+    }
+  },
+  "fails": {
+    "retry": 0,
+    "reaction": 0
+  },
+  "max_ack_us": 2988,
+  "max_cmd_us": 3913,
+  "duration_us": 94065582,
+  "work_us": 9820867,
+  "load_pct": 10.4404,
+  "msp_B": 544,
+  "ore": 0,
+  "overflow": 0,
+  "rxpeak": 7,
+  "txerr": 0,
+  "crc_verified": 465,
+  "last": [
+    94017,
+    465,
+    464,
+    0,
+    0,
+    1,
+    0,
+    160,
+    0,
+    0,
+    93,
+    30,
+    0,
+    0,
+    544,
+    2703,
+    10,
+    3913,
+    2988,
+    0,
+    0
+  ],
+  "balance": [
+    465,
+    465,
+    0,
+    0,
+    0
+  ],
+  "faults": [
+    [
+      "FAULT",
+      9,
+      3
+    ],
+    [
+      "RECOVER",
+      1009,
+      1000,
+      5
+    ],
+    [
+      "FAULT",
+      2009,
+      3
+    ],
+    [
+      "RECOVER",
+      3009,
+      1000,
+      5
+    ],
+    [
+      "FAULT",
+      5109,
+      3
+    ],
+    [
+      "RECOVER",
+      6109,
+      1000,
+      5
+    ],
+    [
+      "FAULT",
+      8109,
+      3
+    ],
+    [
+      "RECOVER",
+      9109,
+      1000,
+      5
+    ],
+    [
+      "FAULT",
+      11109,
+      3
+    ],
+    [
+      "RECOVER",
+      12109,
+      1000,
+      5
+    ],
+    [
+      "FAULT",
+      14109,
+      3
+    ],
+    [
+      "RECOVER",
+      15109,
+      1000,
+      5
+    ],
+    [
+      "FAULT",
+      17109,
+      3
+    ],
+    [
+      "RECOVER",
+      18109,
+      1000,
+      5
+    ],
+    [
+      "FAULT",
+      20109,
+      3
+    ],
+    [
+      "RECOVER",
+      21109,
+      1000,
+      5
+    ],
+    [
+      "FAULT",
+      23109,
+      3
+    ],
+    [
+      "RECOVER",
+      24109,
+      1000,
+      5
+    ],
+    [
+      "FAULT",
+      26109,
+      3
+    ],
+    [
+      "RECOVER",
+      27109,
+      1000,
+      5
+    ],
+    [
+      "FAULT",
+      29109,
+      3
+    ],
+    [
+      "RECOVER",
+      30109,
+      1000,
+      5
+    ],
+    [
+      "FAULT",
+      32109,
+      3
+    ],
+    [
+      "RECOVER",
+      33109,
+      1000,
+      5
+    ],
+    [
+      "FAULT",
+      35109,
+      3
+    ],
+    [
+      "RECOVER",
+      36109,
+      1000,
+      5
+    ],
+    [
+      "FAULT",
+      38109,
+      3
+    ],
+    [
+      "RECOVER",
+      39109,
+      1000,
+      5
+    ],
+    [
+      "FAULT",
+      41109,
+      3
+    ],
+    [
+      "RECOVER",
+      42109,
+      1000,
+      5
+    ],
+    [
+      "FAULT",
+      44109,
+      3
+    ],
+    [
+      "RECOVER",
+      45109,
+      1000,
+      5
+    ],
+    [
+      "FAULT",
+      47109,
+      3
+    ],
+    [
+      "RECOVER",
+      48109,
+      1000,
+      5
+    ],
+    [
+      "FAULT",
+      50109,
+      3
+    ],
+    [
+      "RECOVER",
+      51109,
+      1000,
+      5
+    ],
+    [
+      "FAULT",
+      53109,
+      3
+    ],
+    [
+      "RECOVER",
+      54109,
+      1000,
+      5
+    ],
+    [
+      "FAULT",
+      56109,
+      3
+    ],
+    [
+      "RECOVER",
+      57109,
+      1000,
+      5
+    ],
+    [
+      "FAULT",
+      59109,
+      3
+    ],
+    [
+      "RECOVER",
+      60109,
+      1000,
+      5
+    ],
+    [
+      "FAULT",
+      62109,
+      3
+    ],
+    [
+      "RECOVER",
+      63109,
+      1000,
+      5
+    ],
+    [
+      "FAULT",
+      65109,
+      3
+    ],
+    [
+      "RECOVER",
+      66109,
+      1000,
+      5
+    ],
+    [
+      "FAULT",
+      68109,
+      3
+    ],
+    [
+      "RECOVER",
+      69109,
+      1000,
+      5
+    ],
+    [
+      "FAULT",
+      71109,
+      3
+    ],
+    [
+      "RECOVER",
+      72109,
+      1000,
+      5
+    ],
+    [
+      "FAULT",
+      74109,
+      3
+    ],
+    [
+      "RECOVER",
+      75109,
+      1000,
+      5
+    ],
+    [
+      "FAULT",
+      77109,
+      3
+    ],
+    [
+      "RECOVER",
+      78109,
+      1000,
+      5
+    ],
+    [
+      "FAULT",
+      80109,
+      3
+    ],
+    [
+      "RECOVER",
+      81109,
+      1000,
+      5
+    ],
+    [
+      "FAULT",
+      83109,
+      3
+    ],
+    [
+      "RECOVER",
+      84109,
+      1000,
+      5
+    ],
+    [
+      "FAULT",
+      86109,
+      3
+    ],
+    [
+      "RECOVER",
+      87109,
+      1000,
+      5
+    ],
+    [
+      "FAULT",
+      89109,
+      3
+    ],
+    [
+      "RECOVER",
+      90109,
+      1000,
+      5
+    ],
+    [
+      "FAULT",
+      92109,
+      3
+    ],
+    [
+      "RECOVER",
+      93109,
+      1000,
+      5
+    ]
+  ],
+  "journal": [],
+  "verified_records": 0,
+  "save_us": null,
+  "return_codes": [],
+  "width_us": {
+    "LED": {
+      "n": 47,
+      "min": 999948.225,
+      "mean": 1000371.514,
+      "max": 1016437.35,
+      "p99": 1016437.35
+    },
+    "MARK": {
+      "n": 94,
+      "min": 819999.975,
+      "mean": 821861.904,
+      "max": 995019.725,
+      "p99": 995019.725
+    },
+    "SAMPLE": {
+      "n": 627,
+      "min": 167.75,
+      "mean": 6183.573,
+      "max": 19615.075,
+      "p99": 19210.025
+    },
+    "STORE": null,
+    "DUMP": null,
+    "CMD": {
+      "n": 469,
+      "min": 369.35,
+      "mean": 942.429,
+      "max": 34037.1,
+      "p99": 1488.7
+    },
+    "ADC": {
+      "n": 4718,
+      "min": 9580.425,
+      "mean": 19984.031,
+      "max": 50403.675,
+      "p99": 20514.675
+    },
+    "IMU": {
+      "n": 723,
+      "min": 146.5,
+      "mean": 4080.786,
+      "max": 5872.55,
+      "p99": 5545.45
+    }
+  },
+  "reaction_us": {
+    "n": 94,
+    "min": 20052.375,
+    "mean": 21046.198,
+    "max": 22032.675,
+    "p99": 22032.675
+  },
+  "stimuli": 94,
+  "led_edges": 94,
+  "within_dump": 0,
+  "responded_in_test": 0,
+  "missed_presses": 0,
+  "vcd_minus_log_us": {
+    "n": 94,
+    "min": -12304.625,
+    "mean": 1569.379,
+    "max": 3917.6,
+    "p99": 3917.6
+  },
+  "sha256": {
+    "diagram.json": "2d022d3f7cd6edfdcd07c588046595dd1810e3a9186e67499704b36307f702fd",
+    "firmware.sha256": "9c12d14ad407afb2c14833a8c16fef7277dd815bd7b33dfdbde6e8be5d48e38f",
+    "commands.jsonl": "76827aecddb4921642a207153c8a66d977cc2ce0c537227455ead4c4161dc8c7",
+    "uart.raw": "38758ae1387804540ed8945b01cd8f4d17586b915cebefd94172f8eebacffd21",
+    "trace.vcd": "672a3e7774ebdf7c7e2181e319e371ab6905a0f48e5ae4e6cbfc433c8f751ad2",
+    "wokwi.toml": "5cab33dabb988f8bab8188058d1539f123c8067996ca204866ed098e8f5bcce1"
+  },
+  "adc_first_us": 33832.45,
+  "validated": true
+}

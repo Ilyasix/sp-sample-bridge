@@ -1,0 +1,11 @@
+PROTOCOL dispatch
+ACTOR kernel "ОС" LAYER 0
+ACTOR owner "Bridge" LAYER 1
+ACTOR client "Archive" LAYER 2
+ACTOR input "Key" LAYER 3
+MESSAGE a owner -> client "1. ROW_OK" STYLE dashed
+MESSAGE b kernel -> client "2. Старт" STYLE solid
+MESSAGE c kernel -> input "3. SCAN" STYLE solid
+MESSAGE d input -> kernel "4. Вихід" STYLE dashed
+MESSAGE e kernel -> client "5. Далі" STYLE solid
+END PROTOCOL

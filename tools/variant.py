@@ -51,5 +51,43 @@ void peak_rx(void const *q,unsigned used){
     shutil.copy(root/'Experiments/qp.c',root/'App/actors.c')
     (root/'Platform/product.c').write_text('/* Startup is part of the diagnostic image. */\n')
     replace('Platform/os.c','    receive_tick(&w);','    extern void burst(BaseType_t *);\n    burst(&w);')
+elif case==20:
+    # A missing first reply triggers the Archive deadline on NEXT.
+    # An old success is injected first in idle, then during a new request.
+    replace('App/actors.c','static QState idle(Archive *me,QEvt const *e){','''static unsigned expired,ignoredIdle,ignoredBusy,failedRows,goodRows;
+static void inject(unsigned id){
+    Message *m=Q_NEW(Message,ROW_OK);
+    m->row.id=id;m->row.index=0;
+    QACTIVE_POST(archive,&m->super,NULL);
+}
+static QState idle(Archive *me,QEvt const *e){
+    if(e->sig==ROW_OK)ignoredIdle++;
+    if(e->sig==NEXT){
+        static QEvt const dump=QEVT_INITIALIZER(DUMP);
+        if(me->session==90){
+            static QEvt const done=QEVT_INITIALIZER(TEST);
+            QACTIVE_POST(bridge,&done,archive);
+        }else{
+            if(me->session%3==1)inject(me->session);
+            QACTIVE_POST(archive,&dump,archive);
+        }
+        return Q_HANDLED();
+    }''')
+    replace('App/actors.c','case NEXT:if(me->ready)request(me);return Q_HANDLED();','''case NEXT:
+        if(me->session%3==1){expired++;return Q_TRAN(&idle);}
+        if(me->ready)request(me);
+        return Q_HANDLED();''')
+    replace('App/actors.c','        if(Q_EVT_CAST(Message)->row.id!=me->session)return Q_HANDLED();','''        if(Q_EVT_CAST(Message)->row.id!=me->session){ignoredBusy++;return Q_HANDLED();}
+        if(e->sig==ROW_FAIL)failedRows++;else goodRows++;''')
+    replace('App/actors.c','    case ROW_REQ:{','''    case TEST:
+        send_line("DONE %u %u %u %u %u",expired,ignoredIdle,ignoredBusy,failedRows,goodRows);
+        return Q_HANDLED();
+    case ROW_REQ:{''')
+    replace('App/actors.c','        bool ok=i<32 && backlog()<1300;', '''        if(m->row.id%3==1){
+            send_line("TRACE DEFER %u %u",m->row.id,HAL_GetTick());
+            return Q_HANDLED();
+        }
+        if(m->row.id%3==2)inject(m->row.id-1);
+        bool ok=m->row.id%3==0 && i<32 && backlog()<1300;''')
 elif case!=0:
     raise ValueError(case)

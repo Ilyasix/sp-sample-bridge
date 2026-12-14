@@ -1,0 +1,178 @@
+{
+  "scenario": "flood",
+  "validated": false,
+  "reason": "queue overflow, no second BOOT observed",
+  "boots": [
+    {
+      "last_H": [
+        19087,
+        381,
+        381,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        18,
+        0,
+        0,
+        25,
+        544,
+        4095,
+        20,
+        39193,
+        13672,
+        0,
+        0
+      ],
+      "assertions": [
+        [
+          "qf_port",
+          130
+        ]
+      ]
+    }
+  ],
+  "unbroken_prefix": true,
+  "prefix_crc": 382,
+  "prefix_events": {
+    "FIRST": 1,
+    "D": 382,
+    "H": 109,
+    "OK": 381,
+    "ERR": 18,
+    "ROW": 576,
+    "MARK": 18
+  },
+  "balance": [
+    382,
+    381,
+    0,
+    0,
+    1
+  ],
+  "elapsed_ms": 19060,
+  "bursts": {
+    "1": {
+      "last_ms": 7029,
+      "cumulative_ore": 0,
+      "cumulative_drops": 0,
+      "max_cmd_us": 8810,
+      "max_ack_us": 4198,
+      "txerr": 0
+    },
+    "4": {
+      "last_ms": 13029,
+      "cumulative_ore": 0,
+      "cumulative_drops": 0,
+      "max_cmd_us": 27938,
+      "max_ack_us": 4419,
+      "txerr": 0
+    },
+    "8": {
+      "last_ms": 19029,
+      "cumulative_ore": 0,
+      "cumulative_drops": 0,
+      "max_cmd_us": 38102,
+      "max_ack_us": 13672,
+      "txerr": 0
+    },
+    "16": {
+      "last_ms": 19087,
+      "cumulative_ore": 0,
+      "cumulative_drops": 25,
+      "max_cmd_us": 39193,
+      "max_ack_us": 13672,
+      "txerr": 0
+    }
+  },
+  "commands": [
+    [
+      1029,
+      1
+    ],
+    [
+      2029,
+      1
+    ],
+    [
+      3029,
+      1
+    ],
+    [
+      4029,
+      1
+    ],
+    [
+      5029,
+      1
+    ],
+    [
+      6029,
+      1
+    ],
+    [
+      7029,
+      4
+    ],
+    [
+      8029,
+      4
+    ],
+    [
+      9029,
+      4
+    ],
+    [
+      10029,
+      4
+    ],
+    [
+      11029,
+      4
+    ],
+    [
+      12029,
+      4
+    ],
+    [
+      13029,
+      8
+    ],
+    [
+      14029,
+      8
+    ],
+    [
+      15029,
+      8
+    ],
+    [
+      16029,
+      8
+    ],
+    [
+      17029,
+      8
+    ],
+    [
+      18029,
+      8
+    ],
+    [
+      19029,
+      16
+    ]
+  ],
+  "fw": "7020fd024065a8f3bb39cad6f9c92cd53f1193ead192e52dcaccbab4be8c8a9b",
+  "sha256": {
+    "diagram.json": "f471e849c813d5e2ca691a26fbcd5fafcd40c1b5569d12bdd27b3024c0d2078d",
+    "firmware.sha256": "9c12d14ad407afb2c14833a8c16fef7277dd815bd7b33dfdbde6e8be5d48e38f",
+    "commands.jsonl": "64dc4d3d16355918ffcb66a0a8161f1f5347e2d2109dd1effa1ef139dc7ed23e",
+    "uart.raw": "d70b7fbe37786eb6144eb4802e3e275da10312dcd13490034678d0bbc9e51b7e",
+    "trace.vcd": "1e418b580e67600a0a43287958c09a90b4e045fdb9014ae61e347b98086008e1",
+    "wokwi.toml": "5cab33dabb988f8bab8188058d1539f123c8067996ca204866ed098e8f5bcce1"
+  }
+}
