@@ -23,6 +23,10 @@
 
 У версії lab4 виконати `make clean && make build REV=c05a670e90d6`. Збережено команди циклу, додано TASKS і STACK. Перед запуском дослідів переглянути [вимірювання і позначення](docs/comparison.md) та [опис задач](docs/rtos-design.md). [Звіт](docs/lab4-report.md).
 
-## QP/C
+## ЛР5. Активні об’єкти QP/C
+
+Для виміряного варіанта виконати `make clean && make build REV=bd7f71581c1f`, `make test`, `python3 -B tools/audit_actors.py` і `shasum -a 256 -c docs/metrics/lab5/S3/firmware.sha256`. Запустити звичайну схему та ввести STATUS, TASKS, STACK або QSTAT. Для автоматичного досліду спочатку підготувати його схему, тоді запустити симуляцію з одним приймачем за [інструкцією](docs/qp-design.md). У сценаріях sweep і flood можливий аварійний вихід через переповнення черги.
+
+[Результати](docs/lab5-report.md) · [три реалізації](docs/comparison.md) · [звіти PDF](docs/reports)
 
 Використано [QP/C 8.1.6](https://github.com/QuantumLeaps/qpc/tree/1a078e8ff21e36ab7c3a2b98a09e43712f18ec9e) за [GPL-3.0-or-later](firmware/Middlewares/qpc/LICENSES/GPL-3.0-or-later.txt). У дереві є include, src/qf і ports/freertos. Власні ядра QP не використовуються. Виробник пропонує також комерційну ліцензію. Збережено FreeRTOS V11.1.0 з lab4.

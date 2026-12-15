@@ -1,0 +1,285 @@
+{
+  "scenario": "S2",
+  "boot": [
+    "bd7f71581c1f",
+    "3516",
+    "0",
+    "0",
+    "0",
+    "0"
+  ],
+  "first_z": [
+    25759,
+    104,
+    1000
+  ],
+  "events": {
+    "BOOT": 1,
+    "FIRST": 1,
+    "D": 36042,
+    "H": 3616,
+    "OK": 36031,
+    "MARK": 120,
+    "SAVE": 12,
+    "DUP": 11,
+    "FULL": 1,
+    "STAT": 8,
+    "TASKS": 1,
+    "TASK": 4,
+    "STACK": 4,
+    "QSTAT": 1,
+    "TRACE": 1,
+    "RT": 5,
+    "LOAD": 1,
+    "WORD": 192,
+    "END": 1
+  },
+  "elapsed_ms": 3603003,
+  "heartbeat_ms": {
+    "n": 3615,
+    "min": 16,
+    "mean": 996.681,
+    "max": 1003,
+    "p99": 1002
+  },
+  "fw": "7020fd024065a8f3bb39cad6f9c92cd53f1193ead192e52dcaccbab4be8c8a9b",
+  "sample_spacing_ms": {
+    "n": 36031,
+    "min": 94,
+    "mean": 100.0,
+    "max": 106,
+    "p99": 100
+  },
+  "confirmed_ms": {
+    "n": 36031,
+    "min": 6,
+    "mean": 13.16,
+    "max": 302,
+    "p99": 36
+  },
+  "retry_ms": {
+    "n": 11,
+    "min": 184,
+    "mean": 184.091,
+    "max": 185,
+    "p99": 185
+  },
+  "timeout_ms": null,
+  "stats": {
+    "key": {
+      "n": 1801023,
+      "min_us": 74,
+      "avg_us": 82,
+      "max_us": 171,
+      "jmin_us": -1225,
+      "jmax_us": 1162,
+      "miss": 0,
+      "gaps": 1801022
+    },
+    "rate": {
+      "n": 180103,
+      "min_us": 41,
+      "avg_us": 57,
+      "max_us": 812,
+      "jmin_us": -6317,
+      "jmax_us": 6311,
+      "miss": 0,
+      "gaps": 180102
+    },
+    "sample": {
+      "n": 36021,
+      "min_us": 6246,
+      "avg_us": 7744,
+      "max_us": 18172,
+      "jmin_us": -1251,
+      "jmax_us": 1250,
+      "miss": 0,
+      "gaps": 36020
+    },
+    "retry": {
+      "n": 720390,
+      "min_us": 27,
+      "avg_us": 58,
+      "max_us": 1858,
+      "jmin_us": -3799,
+      "jmax_us": 16767,
+      "miss": 19,
+      "gaps": 720389
+    },
+    "command": {
+      "n": 36055,
+      "min_us": 364,
+      "avg_us": 1416,
+      "max_us": 3910,
+      "jmin_us": 0,
+      "jmax_us": 0,
+      "miss": 0,
+      "gaps": 0
+    },
+    "store": {
+      "n": 12,
+      "min_us": 42337,
+      "avg_us": 44075,
+      "max_us": 46520,
+      "jmin_us": 0,
+      "jmax_us": 0,
+      "miss": 0,
+      "gaps": 0
+    },
+    "heart": {
+      "n": 3603,
+      "min_us": 2260,
+      "avg_us": 3679,
+      "max_us": 4522,
+      "jmin_us": -1750,
+      "jmax_us": 2348,
+      "miss": 0,
+      "gaps": 3602
+    },
+    "loop": {
+      "n": 720409,
+      "min_us": 180,
+      "avg_us": 736,
+      "max_us": 21559,
+      "jmin_us": 0,
+      "jmax_us": 0,
+      "miss": 0,
+      "gaps": 0
+    }
+  },
+  "fails": {
+    "retry": 0,
+    "reaction": 0
+  },
+  "max_ack_us": 8913,
+  "max_cmd_us": 49648,
+  "duration_us": 3602050980,
+  "work_us": 544432621,
+  "load_pct": 15.1145,
+  "msp_B": 544,
+  "ore": 0,
+  "overflow": 0,
+  "rxpeak": 9,
+  "txerr": 0,
+  "crc_verified": 36042,
+  "last": [
+    3603030,
+    36031,
+    36030,
+    0,
+    1,
+    0,
+    11,
+    0,
+    11,
+    0,
+    120,
+    0,
+    0,
+    0,
+    544,
+    2050,
+    10,
+    49648,
+    8913,
+    12,
+    0
+  ],
+  "balance": [
+    36032,
+    36031,
+    0,
+    1,
+    0
+  ],
+  "faults": [],
+  "journal": [],
+  "verified_records": 12,
+  "save_us": {
+    "n": 12,
+    "min": 42370,
+    "mean": 44107.667,
+    "max": 46548,
+    "p99": 46548
+  },
+  "return_codes": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+  ],
+  "width_us": {
+    "LED": {
+      "n": 60,
+      "min": 29997375.05,
+      "mean": 30000316.542,
+      "max": 30015833.2,
+      "p99": 30015833.2
+    },
+    "MARK": {
+      "n": 120,
+      "min": 29819999.975,
+      "mean": 29821458.497,
+      "max": 29995019.725,
+      "p99": 29820000.0
+    },
+    "STORE": {
+      "n": 12,
+      "min": 42309.725,
+      "mean": 44049.894,
+      "max": 46491.025,
+      "p99": 46491.025
+    },
+    "DUMP": null
+  },
+  "reaction_us": {
+    "n": 120,
+    "min": 20142.975,
+    "mean": 21079.801,
+    "max": 23596.6,
+    "p99": 23572.275
+  },
+  "stimuli": 120,
+  "led_edges": 120,
+  "within_dump": 0,
+  "responded_in_test": 0,
+  "missed_presses": 0,
+  "vcd_minus_log_us": {
+    "n": 120,
+    "min": -71017.775,
+    "mean": -34146.849,
+    "max": 2707.725,
+    "p99": 2481.225
+  },
+  "sha256": {
+    "diagram.json": "e5d7de2bf059bb1b76bcb03866503dd9d3e68b560a44aa19746667fe00acb78f",
+    "firmware.sha256": "9c12d14ad407afb2c14833a8c16fef7277dd815bd7b33dfdbde6e8be5d48e38f",
+    "commands.jsonl": "edac027f1573ad8aa73f9e23007cdb31ccf4f5515195650b4e9c71a73c3dd45f",
+    "uart.raw": "0a7d6a73e95b8f99d15fdc4f9f3823e8d1fa2700d19606bd98b3031bda74ba03",
+    "trace.vcd": "9157f67f17b6cf84a394c64bd8ecc71e199e344c1062af9f43496d339b4e2d1f",
+    "wokwi.toml": "5cab33dabb988f8bab8188058d1539f123c8067996ca204866ed098e8f5bcce1"
+  },
+  "at_stats": [
+    36021,
+    36020,
+    0,
+    1,
+    0
+  ],
+  "ack_commands": 36042,
+  "ack_results": 36042,
+  "full_ids": [
+    6265
+  ],
+  "timeout_ids": [],
+  "lossless": false,
+  "validated": true
+}
